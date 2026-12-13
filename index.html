@@ -891,4 +891,9 @@ $$('.faq>button').forEach(b=>b.onclick=()=>{const f=b.parentElement,open=f.class
 addEventListener('scroll',()=>{$('#topBtn').style.display=scrollY>500?'grid':'none';});
 $('#topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 setInterval(()=>{if(roomOpen)$('#presence').textContent=Math.random()>.5?'online':'terakhir dilihat baru saja';},20000);
+
+/* Pengaturan dari admin.html (browser yang sama) */
+try{const st=JSON.parse(localStorage.getItem('admin-settings-arka-nadia')||'null');
+if(st){if(st.couple){document.title='Undangan '+st.couple;const nm=document.querySelector('#cover .names');if(nm)nm.textContent=st.couple;}
+if(st.date){const dt=document.querySelector('#cover .date');if(dt)dt.textContent=st.date;}}}catch(e){}
 </script></body></html>

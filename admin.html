@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin Undangan Arka &amp; Nadia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--wa:#00a884;--wa-deep:#008069;--wa-soft:#e7f3ee;--ink:#1f2c34;--sub:#667781;--bg:#f4f0e9;--card:#fffdfa;--line:#e8e2d8;--sage:#7d9b8a;--rose:#b98a8a;--cream:#faf7f1;--pill:#dcefdf;--shadow:0 1px 2px rgba(60,50,35,.07),0 4px 14px rgba(60,50,35,.05)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.logo svg{width:25px;height:25px}
+h1{font-size:25px;font-weight:700;letter-spacing:-.3px}
+.sub{color:var(--sub);font-size:13.5px;margin-top:2px}
+h2{font-size:17px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+h2 svg{width:19px;height:19px;color:var(--sage)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.muted{color:var(--sub);font-size:13.5px;line-height:1.6}
+.note{background:var(--wa-soft);border:1px solid var(--pill);border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.65;margin-top:14px}
+.note b{color:var(--wa-deep)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:15px}
+.stat b{display:block;font-size:27px;font-weight:700;color:var(--wa-deep)}
+.stat span{font-size:12.5px;color:var(--sub)}
+label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:12px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:12px 13px;outline:none;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--wa)}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--wa);color:#fff;font:inherit;font-size:14px;font-weight:600;border:0;border-radius:24px;padding:11px 18px;cursor:pointer;margin-top:13px}
+.btn:active{background:var(--wa-deep)}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:var(--wa-soft);color:var(--wa-deep)}
+.btn.small{padding:8px 13px;font-size:13px;margin-top:0}
+.btn.danger{background:#f7e9e9;color:#a14b4b}
+.row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--wa));color:#fff;display:grid;place-items:center;font-weight:600;flex:0 0 auto}
+.mid{flex:1;min-width:170px}
+.mid b{display:block;font-size:15px}
+.mid .link{font-size:12.5px;color:var(--wa-deep);word-break:break-all}
+.mid p{font-size:14px;line-height:1.55;color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;background:var(--pill);color:var(--wa-deep);border-radius:20px;padding:3px 9px;margin-left:7px;vertical-align:2px}
+.tag.grey{background:var(--cream);color:var(--sub);border:1px solid var(--line)}
+.acts{display:flex;gap:7px;flex-wrap:wrap}
+.empty{color:var(--sub);font-size:14px;padding:14px 0 4px;line-height:1.6}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--sub);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--wa)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;font-size:14px;padding:11px 18px;border-radius:24px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+a.open{color:var(--wa-deep);font-size:13px;font-weight:600;text-decoration:none}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div class="wrap">
+<header>
+  <span class="logo"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+  <span><h1>Admin Undangan</h1><span class="sub">Arka &amp; Nadia · kelola tamu, ucapan, dan RSVP</span></span>
+</header>
+
+<div class="note"><b>Catatan data:</b> ucapan dan RSVP saat ini tersimpan di browser tamu masing-masing, belum ada database online. Jadi halaman ini hanya melihat data dari browser ini (misalnya ucapan yang dikirim dari HP/browser yang sama). Supaya semua ucapan &amp; RSVP tamu terkumpul di sini, langkah berikutnya pasang database online (seperti Upstash yang dipakai daftar tugas) — tinggal bilang saja kalau mau dipasang.</div>
+
+<div class="stats">
+  <div class="stat"><b id="stGuests">0</b><span>Tamu dibuat</span></div>
+  <div class="stat"><b id="stSent">0</b><span>Sudah dikirim</span></div>
+  <div class="stat"><b id="stWishes">0</b><span>Ucapan masuk*</span></div>
+  <div class="stat"><b id="stRsvp">–</b><span>RSVP browser ini*</span></div>
+</div>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Generator Link Tamu</h2>
+  <p class="muted">Tulis nama tamu, satu nama per baris. Link undangan personal dibuat otomatis untuk tiap tamu.</p>
+  <label for="names">Nama tamu (satu per baris)</label>
+  <textarea id="names" rows="4" placeholder="Bapak Budi &amp; Keluarga&#10;Ibu Sari&#10;Rani &amp; Dimas"></textarea>
+  <button class="btn" id="genBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Buat Link Tamu</button>
+  <div id="guestList"></div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Ucapan Masuk*</h2>
+  <p class="muted">Dari browser ini saja, sesuai catatan data di atas.</p>
+  <div id="wishList"></div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>RSVP*</h2>
+  <div id="rsvpBox"></div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>Pengaturan Undangan</h2>
+  <p class="muted">Nama mempelai dan tanggal tampil di cover undangan (di browser yang sama), dan ketiganya dipakai di teks undangan WA siap kirim.</p>
+  <label for="setCouple">Nama mempelai</label>
+  <input type="text" id="setCouple">
+  <label for="setDate">Tanggal acara</label>
+  <input type="text" id="setDate">
+  <label for="setVenue">Tempat</label>
+  <input type="text" id="setVenue">
+  <button class="btn" id="saveSet"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Simpan Pengaturan</button>
+</section>
+
+<p class="muted" style="margin-top:16px">* Data browser ini saja, belum tersinkron online.</p>
+</div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=location.origin+'/';
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400);}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg);}catch(e){toast('Gagal menyalin, salin manual ya');}}
+
+const DEFAULTS={couple:'Arka & Nadia',date:'Minggu, 20 Juni 2027',venue:'Gedung Serbaguna Melati, Bandung'};
+let settings={...DEFAULTS};
+try{settings={...DEFAULTS,...JSON.parse(localStorage.getItem('admin-settings-arka-nadia')||'{}')};}catch(e){}
+$('#setCouple').value=settings.couple;$('#setDate').value=settings.date;$('#setVenue').value=settings.venue;
+$('#saveSet').onclick=()=>{settings={couple:$('#setCouple').value.trim()||DEFAULTS.couple,date:$('#setDate').value.trim()||DEFAULTS.date,venue:$('#setVenue').value.trim()||DEFAULTS.venue};localStorage.setItem('admin-settings-arka-nadia',JSON.stringify(settings));toast('Pengaturan tersimpan');renderGuests();};
+
+let guests=[];try{guests=JSON.parse(localStorage.getItem('admin-guests-arka-nadia')||'[]');}catch(e){guests=[];}
+if(!Array.isArray(guests))guests=[];
+const saveGuests=()=>localStorage.setItem('admin-guests-arka-nadia',JSON.stringify(guests));
+const guestLink=n=>base+'?to='+encodeURIComponent(n).replace(/%20/g,'+');
+function waText(n){
+return 'Assalamu\'alaikum warahmatullahi wabarakatuh\n\n'
++'Kepada Yth.\nBapak/Ibu/Saudara/i '+n+'\ndi tempat\n\n'
++'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:\n\n'
++settings.couple+'\n'+settings.date+'\n'+settings.venue+'\n\n'
++'Undangan digital kami dapat dibuka melalui link berikut:\n'+guestLink(n)+'\n\n'
++'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n'
++'Wassalamu\'alaikum warahmatullahi wabarakatuh\n'+settings.couple+' beserta keluarga';
+}
+function renderGuests(){
+  const box=$('#guestList');
+  box.innerHTML=guests.length?guests.map((g,i)=>
+    '<div class="row"><span class="ava">'+esc((g.name.trim().charAt(0)||'T').toUpperCase())+'</span>'
+    +'<span class="mid"><b>'+esc(g.name)+(g.sent?'<span class="tag">TERKIRIM</span>':'<span class="tag grey">BELUM DIKIRIM</span>')+'</b>'
+    +'<span class="link">'+esc(guestLink(g.name))+'</span></span>'
+    +'<span class="acts">'
+    +'<button class="btn ghost small" data-copy-link="'+i+'">Salin Link</button>'
+    +'<button class="btn ghost small" data-copy-wa="'+i+'">Salin Teks WA</button>'
+    +'<a class="open" href="'+esc(guestLink(g.name))+'" target="_blank" rel="noopener">Buka</a>'
+    +'<label class="chk"><input type="checkbox" data-sent="'+i+'"'+(g.sent?' checked':'')+'>Terkirim</label>'
+    +'<button class="btn danger small" data-del-guest="'+i+'">Hapus</button>'
+    +'</span></div>').join('')
+  :'<p class="empty">Belum ada tamu. Tulis nama di atas lalu klik Buat Link Tamu.</p>';
+  box.querySelectorAll('[data-copy-link]').forEach(b=>b.onclick=()=>copyText(guestLink(guests[+b.dataset.copyLink].name),'Link tamu tersalin'));
+  box.querySelectorAll('[data-copy-wa]').forEach(b=>b.onclick=()=>copyText(waText(guests[+b.dataset.copyWa].name),'Teks undangan WA tersalin, siap kirim'));
+  box.querySelectorAll('[data-sent]').forEach(c=>c.onchange=()=>{guests[+c.dataset.sent].sent=c.checked;saveGuests();renderGuests();renderStats();});
+  box.querySelectorAll('[data-del-guest]').forEach(b=>b.onclick=()=>{guests.splice(+b.dataset.delGuest,1);saveGuests();renderGuests();renderStats();toast('Tamu dihapus');});
+}
+$('#genBtn').onclick=()=>{
+  const names=$('#names').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!names.length){toast('Tulis nama tamunya dulu ya');return;}
+  let added=0;
+  names.forEach(n=>{if(!guests.some(g=>g.name.toLowerCase()===n.toLowerCase())){guests.push({name:n,sent:false});added++;}});
+  saveGuests();$('#names').value='';renderGuests();renderStats();
+  toast(added?added+' link tamu dibuat':'Semua nama sudah ada di daftar');
+};
+
+let wishes=[];try{wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[]');}catch(e){wishes=[];}
+if(!Array.isArray(wishes))wishes=[];
+const isSeed=w=>w.n==='Rani & Dimas'&&w.tm==='09.05';
+function renderWishes(){
+  const box=$('#wishList');
+  box.innerHTML=wishes.length?wishes.map((w,i)=>
+    '<div class="row"><span class="ava">'+esc(((w.n||'T').trim().charAt(0)||'T').toUpperCase())+'</span>'
+    +'<span class="mid"><b>'+esc(w.n)+(isSeed(w)?'<span class="tag grey">CONTOH</span>':'')+'</b><p>'+esc(w.t)+'</p>'
+    +'<span class="link">'+esc(w.tm||'')+'</span></span>'
+    +'<span class="acts"><button class="btn danger small" data-del-wish="'+i+'">Hapus</button></span></div>').join('')
+  :'<p class="empty">Belum ada ucapan di browser ini. Ucapan dari HP tamu tidak masuk ke sini sampai database online dipasang.</p>';
+  box.querySelectorAll('[data-del-wish]').forEach(b=>b.onclick=()=>{wishes.splice(+b.dataset.delWish,1);localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();renderStats();toast('Ucapan dihapus');});
+}
+
+function renderRsvp(){
+  const v=localStorage.getItem('rsvp-arka-nadia');
+  $('#rsvpBox').innerHTML=v
+    ?'<div class="row"><span class="ava"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mid"><b>'+esc(v)+'</b><p class="muted">Konfirmasi tersimpan di browser ini. RSVP dari HP tamu belum terkumpul di sini.</p></span></div>'
+    :'<p class="empty">Belum ada RSVP di browser ini. RSVP dari HP tamu belum terkumpul di sini sampai database online dipasang.</p>';
+  return v;
+}
+function renderStats(){
+  $('#stGuests').textContent=guests.length;
+  $('#stSent').textContent=guests.filter(g=>g.sent).length;
+  $('#stWishes').textContent=wishes.filter(w=>!isSeed(w)).length;
+  const v=localStorage.getItem('rsvp-arka-nadia');
+  $('#stRsvp').textContent=v||'–';
+}
+renderGuests();renderWishes();renderRsvp();renderStats();
+</script></body></html>
