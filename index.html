@@ -176,6 +176,43 @@ body.dark .wish .wava{color:#7fd8bd}
 .faq.open button svg{transform:rotate(180deg)}
 .faq .ans{display:none;font-size:14px;line-height:1.62;color:var(--sub);padding:0 2px 13px}
 .faq.open .ans{display:block}
+
+/* DAFTAR CHAT ala WA baru */
+.chatlist h1{font-size:27px;font-weight:700;letter-spacing:-.3px;margin:2px 2px 13px}
+.searchbox{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:0 15px;margin-bottom:8px;box-shadow:var(--shadow);color:var(--sub)}
+.searchbox svg{width:19px;height:19px;flex:0 0 auto}
+.searchbox input{flex:1;border:0;outline:none;background:none;font:inherit;font-size:15px;padding:12px 0;color:var(--ink);min-width:0}
+.crow{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:12px 6px;border-radius:16px}
+.crow:active{background:var(--wa-soft)}
+.crow .cava{width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(135deg,var(--sage),var(--wa))}
+.crow .cava.soft{background:var(--wa-soft);color:var(--wa-deep)}
+body.dark .crow .cava.soft{color:#7fd8bd}
+.crow .cava svg{width:24px;height:24px}
+.crow .cmid{flex:1;min-width:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.crow:last-child .cmid{border-bottom:0}
+.crow .ctop{display:flex;align-items:baseline;gap:8px}
+.crow .ctop b{flex:1;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .ctime{font-size:11.5px;color:var(--sub);flex:0 0 auto}
+.crow .ctime.unread{color:var(--wa-deep);font-weight:700}
+body.dark .crow .ctime.unread{color:#25d366}
+.crow .cprev{display:flex;align-items:center;gap:8px;margin-top:2px}
+.crow .cprev span{flex:1;font-size:13.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .badge{min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:#25d366;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.crow .pinmark{color:var(--sub);display:inline-flex;flex:0 0 auto}
+.crow .pinmark svg{width:15px;height:15px;transform:rotate(35deg)}
+.archived{display:flex;align-items:center;gap:13px;padding:11px 6px;color:var(--sub);font-size:14.5px;font-weight:600}
+.archived .aic{width:52px;display:grid;place-items:center;color:var(--sage)}
+#fabNew{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 224px));width:58px;height:58px;border-radius:19px;background:var(--wa);color:#fff;display:none;place-items:center;z-index:21;box-shadow:0 6px 18px rgba(0,168,132,.38)}
+#fabNew.on{display:grid}
+#fabNew svg{width:27px;height:27px}
+#fabNew:active{background:var(--wa-deep)}
+.roomtop{display:flex;align-items:center;gap:6px;margin:-4px 0 12px}
+.roomtop .backbtn{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);color:var(--wa-deep);font-weight:600;font-size:13.5px;padding:8px 14px 8px 9px;border-radius:22px;box-shadow:var(--shadow)}
+body.dark .roomtop .backbtn{color:#7fd8bd}
+.roomtop .backbtn svg{width:18px;height:18px}
+.roomtop span{font-size:13px;color:var(--sub)}
+.sheet .card{border:0;box-shadow:none;padding:0;margin:0;text-align:left;background:none}
+.sheet .wishclose{margin-top:6px}
 /* INPUT BAR + NAV WA BARU */
 #inputbar{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:none;gap:8px;padding:8px 10px;z-index:19;align-items:flex-end}
 #inputbar.on{display:flex}
@@ -209,7 +246,7 @@ body.dark nav button.on .nic{color:#7fd8bd}
 #lightbox button{background:rgba(255,255,255,.14);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
 #toast{position:fixed;bottom:142px;left:50%;transform:translateX(-50%) translateY(16px);background:#1f2c34;color:#fff;font-size:14px;padding:11px 18px;border-radius:24px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translateX(-50%)}
-#topBtn{position:fixed;bottom:152px;right:max(14px,calc(50% - 226px));width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--wa-deep);z-index:18;display:none;place-items:center}
+#topBtn{position:fixed;bottom:162px;right:max(14px,calc(50% - 226px));width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--wa-deep);z-index:18;display:none;place-items:center}
 .typing{display:none}.typing.on{display:block}
 .typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sub);margin-right:3px;animation:bl 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -253,6 +290,9 @@ body.dark nav button.on .nic{color:#7fd8bd}
 <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4.5A.5.5 0 0 1 4.5 4H9M15 4h4.5a.5.5 0 0 1 .5.5V9M20 15v4.5a.5.5 0 0 1-.5.5H15M9 20H4.5A.5.5 0 0 1 4 19.5V15"/></symbol>
+<symbol id="i-newmsg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12 8v7M8.5 11.5h7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v3H4Z"/><path d="M5.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 18V8.5M10 12.5h4"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
@@ -279,6 +319,41 @@ body.dark nav button.on .nic{color:#7fd8bd}
 <main>
 <!-- CHAT -->
 <section class="page on" id="page-chat">
+<div class="chatlist" id="chatList">
+  <h1>Chat</h1>
+  <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="chatSearch" type="text" placeholder="Cari chat undangan" autocomplete="off"></div>
+  <div class="archived"><span class="aic"><svg class="ic"><use href="#i-archive"/></svg></span>Diarsipkan</div>
+  <button class="crow" data-row="room">
+    <span class="cava">A&amp;N</span>
+    <span class="cmid">
+      <span class="ctop"><b>Arka &amp; Nadia</b><span class="ctime unread" id="rowTime">09.02</span></span>
+      <span class="cprev"><span id="rowPreview">Assalamu'alaikum, kami mengundang Bapak/Ibu/Saudara/i ke pernikahan kami</span><span class="pinmark"><svg class="ic"><use href="#i-pin"/></svg></span><span class="badge" id="rowBadge">3</span></span>
+    </span>
+  </button>
+  <button class="crow" data-row="info">
+    <span class="cava soft"><svg class="ic"><use href="#i-cal"/></svg></span>
+    <span class="cmid">
+      <span class="ctop"><b>Info Acara</b><span class="ctime">09.01</span></span>
+      <span class="cprev"><span>Akad 08.00 WIB · Resepsi 11.00–14.00 WIB, Bandung</span></span>
+    </span>
+  </button>
+  <button class="crow" data-row="rsvp">
+    <span class="cava soft"><svg class="ic"><use href="#i-check"/></svg></span>
+    <span class="cmid">
+      <span class="ctop"><b>Konfirmasi Kehadiran</b><span class="ctime">09.01</span></span>
+      <span class="cprev"><span>Bantu kami menyiapkan tempat dan hidangan terbaik</span></span>
+    </span>
+  </button>
+  <button class="crow" data-row="story">
+    <span class="cava soft"><svg class="ic"><use href="#i-heart"/></svg></span>
+    <span class="cmid">
+      <span class="ctop"><b>Kisah Kami</b><span class="ctime">09.00</span></span>
+      <span class="cprev"><span>Dari awal bertemu 2021 sampai menuju halal 2027</span></span>
+    </span>
+  </button>
+</div>
+<div id="chatRoom" hidden>
+  <div class="roomtop"><button class="backbtn" id="roomBack"><svg class="ic"><use href="#i-left"/></svg>Chat</button><span>Detail acara dari mempelai</span></div>
   <span class="day">HARI INI</span>
   <div id="chatFlow">
     <div class="bub">Assalamu'alaikum warahmatullahi wabarakatuh<span class="t">09.00</span></div>
@@ -305,16 +380,7 @@ body.dark nav button.on .nic{color:#7fd8bd}
     <button class="chip" data-act="gift"><svg class="ic"><use href="#i-gift"/></svg>Amplop Digital</button>
     <button class="chip" data-act="story"><svg class="ic"><use href="#i-heart"/></svg>Kisah Kami</button>
   </div>
-  <div class="card" id="cardWish">
-    <h2><span class="hic"><svg class="ic"><use href="#i-mail"/></svg></span>Kirim Ucapan Selamat</h2>
-    <label for="wishName">Nama kamu</label>
-    <input type="text" id="wishName" placeholder="Tulis namamu">
-    <label for="wishText">Ucapan &amp; doa</label>
-    <textarea id="wishText" rows="3" placeholder="Barakallahu lakuma..."></textarea>
-    <div class="btnrow"><button class="btn" id="wishSend"><svg class="ic"><use href="#i-send"/></svg>Kirim Ucapan</button></div>
-    <div id="wishList" style="margin-top:8px"></div>
-  </div>
-
+</div>
 </section>
 
 <!-- PEMBARUAN / MOMEN -->
@@ -417,6 +483,8 @@ body.dark nav button.on .nic{color:#7fd8bd}
   <button data-page="info"><span class="nic"><svg class="ic"><use href="#i-call"/></svg></span>Panggilan</button>
 </nav>
 
+<button id="fabNew" class="on" aria-label="Pesan baru: kirim ucapan ke mempelai" title="Kirim pesan ke mempelai"><svg class="ic"><use href="#i-newmsg"/></svg></button>
+
 <button id="topBtn" aria-label="Kembali ke atas"><svg class="ic"><use href="#i-up"/></svg></button>
 
 <div class="modal" id="giftModal"><div class="sheet">
@@ -432,6 +500,16 @@ body.dark nav button.on .nic{color:#7fd8bd}
   </div>
   <div class="btnrow"><button class="btn alt" id="giftClose">Tutup</button></div>
 </div></div>
+
+<div class="modal" id="wishModal"><div class="sheet"><div class="grab"></div><div class="card" id="cardWish">
+    <h2><span class="hic"><svg class="ic"><use href="#i-mail"/></svg></span>Kirim Ucapan Selamat</h2>
+    <label for="wishName">Nama kamu</label>
+    <input type="text" id="wishName" placeholder="Tulis namamu">
+    <label for="wishText">Ucapan &amp; doa</label>
+    <textarea id="wishText" rows="3" placeholder="Barakallahu lakuma..."></textarea>
+    <div class="btnrow"><button class="btn" id="wishSend"><svg class="ic"><use href="#i-send"/></svg>Kirim Ucapan</button></div>
+    <div id="wishList" style="margin-top:8px"></div>
+  </div><div class="btnrow wishclose"><button class="btn alt" id="wishClose">Tutup</button></div></div></div>
 
 <div id="lightbox">
   <img id="lbImg" alt="Foto galeri">
@@ -478,20 +556,54 @@ function startMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webk
 function stopMusic(){musicOn=false;clearInterval(musicTimer);}
 $('#musicBtn').onclick=()=>{musicOn?stopMusic():startMusic();toast(musicOn?'Musik diputar':'Musik dijeda');};
 
-$('#openBtn').onclick=()=>{$('#cover').style.display='none';startMusic();setTimeout(()=>reply('Halo'+(guest?' <b>'+guest.replace(/</g,'&lt;')+'</b>':'')+', terima kasih sudah membuka undangan kami. Silakan pilih menu di bawah, atau ketik pesan langsung di sini.'),600);};
+$('#openBtn').onclick=()=>{$('#cover').style.display='none';startMusic();};
 $('#themeBtn').onclick=e=>{const dark=document.body.classList.toggle('dark');e.currentTarget.innerHTML='<svg class="ic"><use href="#i-'+(dark?'sun':'moon')+'"/></svg>';toast(dark?'Mode gelap aktif':'Mode terang aktif');};
 $('#shareBtn').onclick=async()=>{const data={title:'Undangan Arka & Nadia',text:'Undangan pernikahan Arka & Nadia, Minggu 20 Juni 2027',url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{await navigator.clipboard.writeText(location.href);toast('Link undangan tersalin, siap dibagikan');}};
 
+/* Daftar chat <-> room mempelai */
+let roomOpen=false,greeted=false;
+function openRoom(){
+  roomOpen=true;
+  $('#chatList').hidden=true;$('#chatRoom').hidden=false;
+  $('#inputbar').classList.add('on');$('#fabNew').classList.remove('on');
+  const bd=$('#rowBadge');if(bd)bd.remove();
+  $('#rowTime').classList.remove('unread');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(!greeted){greeted=true;setTimeout(()=>reply('Halo'+(guest?' <b>'+guest.replace(/</g,'&lt;')+'</b>':'')+', terima kasih sudah membuka undangan kami. Detail acaranya ada di atas, silakan pilih menu atau ketik pesan langsung di sini.'),500);}
+}
+function closeRoom(){
+  roomOpen=false;
+  $('#chatRoom').hidden=true;$('#chatList').hidden=false;
+  $('#inputbar').classList.remove('on');$('#fabNew').classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openWish(){$('#wishModal').classList.add('on');setTimeout(()=>$('#wishText').focus(),120);}
+function closeWish(){$('#wishModal').classList.remove('on');}
+$('#roomBack').onclick=closeRoom;
+$('#fabNew').onclick=openWish;
+$('#wishClose').onclick=closeWish;
+$('#wishModal').addEventListener('click',e=>{if(e.target.id==='wishModal')closeWish();});
+$$('.crow').forEach(r=>r.onclick=()=>{
+  const a=r.dataset.row;
+  if(a==='room')openRoom();
+  if(a==='info'){goPage('info');setTimeout(()=>$('#cardAkad').scrollIntoView({behavior:'smooth'}),80);}
+  if(a==='rsvp'){goPage('info');setTimeout(()=>$('#cardRsvp').scrollIntoView({behavior:'smooth'}),80);}
+  if(a==='story')goPage('momen');
+});
+$('#chatSearch').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  $$('.crow').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
+});
+
 /* Navigasi tab WA baru */
-function goPage(name){if(name!=='galeri'&&window.__vid&&!window.__vid.paused)window.__vid.pause();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));$('#inputbar').classList.toggle('on',name==='chat');window.scrollTo({top:0,behavior:'smooth'});}
+function goPage(name){if(name!=='galeri'&&window.__vid&&!window.__vid.paused)window.__vid.pause();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));$('#inputbar').classList.toggle('on',name==='chat'&&roomOpen);$('#fabNew').classList.toggle('on',name==='chat'&&!roomOpen);window.scrollTo({top:0,behavior:'smooth'});}
 $$('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
-$('#inputbar').classList.add('on');
 
 /* Chip aksi cepat — tiap chip fungsi berbeda */
 $$('.chip').forEach(c=>c.onclick=()=>{
   const a=c.dataset.act;
   if(a==='rsvp'){goPage('info');setTimeout(()=>$('#cardRsvp').scrollIntoView({behavior:'smooth'}),80);}
-  if(a==='wish'){goPage('chat');setTimeout(()=>{$('#cardWish').scrollIntoView({behavior:'smooth',block:'center'});$('#wishText').focus();},80);}
+  if(a==='wish'){openWish();}
   if(a==='loc'){goPage('info');setTimeout(()=>$('#cardAkad').scrollIntoView({behavior:'smooth'}),80);}
   if(a==='gift'){openGift();}
   if(a==='story'){goPage('momen');}
@@ -639,7 +751,7 @@ let wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[{"n":"Rani & 
 function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+w.n.trim().charAt(0).toUpperCase().replace(/</g,'')+'</span><span><b>'+w.n.replace(/</g,'&lt;')+'</b><p>'+w.t.replace(/</g,'&lt;')+'</p></span></div>').join('');}
 renderWishes();
 $('#wishSend').onclick=()=>{const n=$('#wishName').value.trim()||'Tamu Undangan',t=$('#wishText').value.trim();if(!t){toast('Tulis ucapannya dulu ya');return;}
-wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';
+wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';closeWish();goPage('chat');openRoom();$('#rowPreview').textContent='Anda: '+t;$('#rowTime').textContent=now();
 bubble('<b>'+n.replace(/</g,'&lt;')+'</b><br>'+t.replace(/</g,'&lt;'),true);
 reply('Aamiin, terima kasih banyak ucapan dan doanya, '+n.replace(/</g,'&lt;')+'. Semoga kebaikan yang sama kembali kepadamu.');
 toast('Ucapan terkirim, terima kasih.');};
@@ -653,7 +765,7 @@ $('#giftOpen').onclick=openGift;
 $('#giftClose').onclick=()=>$('#giftModal').classList.remove('on');
 $('#giftModal').addEventListener('click',e=>{if(e.target.id==='giftModal')e.currentTarget.classList.remove('on');});
 $('#copyRek').onclick=()=>copyText('1234567890','Nomor rekening tersalin');
-$('#giftDone').onclick=()=>{$('#giftModal').classList.remove('on');goPage('chat');bubble('Saya sudah mengirim amplop digital',true);reply('Jazakumullah khairan katsiran. Semoga Allah membalas kebaikanmu berlipat ganda.');};
+$('#giftDone').onclick=()=>{$('#giftModal').classList.remove('on');goPage('chat');openRoom();bubble('Saya sudah mengirim amplop digital',true);reply('Jazakumullah khairan katsiran. Semoga Allah membalas kebaikanmu berlipat ganda.');};
 
 /* FAQ accordion */
 $$('.faq>button').forEach(b=>b.onclick=()=>{const f=b.parentElement,open=f.classList.contains('open');$$('.faq').forEach(x=>x.classList.remove('open'));if(!open)f.classList.add('open');});
