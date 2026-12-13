@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Undangan Arka &amp; Nadia</title>
-<meta name="description" content="Undangan pernikahan digital contoh bergaya WhatsApp — Arka & Nadia, Minggu 20 Juni 2027.">
+<meta name="description" content="Undangan pernikahan digital Arka & Nadia — Arka & Nadia, Minggu 20 Juni 2027.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
@@ -431,7 +431,6 @@ body.dark nav button.on .nic{color:#7fd8bd}
     <div class="vmeta"><b id="vidTitle"></b><p id="vidDesc"></p></div>
   </div>
   <div class="vlist" id="vidList"></div>
-  <p style="text-align:center;color:var(--sub);font-size:12.5px;margin-top:12px">Video contoh dari Mixkit (bebas pakai)</p>
 </section>
 
 <!-- PANGGILAN / INFO -->
@@ -516,10 +515,10 @@ body.dark nav button.on .nic{color:#7fd8bd}
 <div class="modal" id="giftModal"><div class="sheet">
   <div class="grab"></div>
   <h2><svg class="ic"><use href="#i-gift"/></svg>Amplop Digital</h2>
-  <p>Bank Contoh (dummy)<br>a.n. Arka Pradana</p>
+  <p>Bank BCA<br>a.n. Arka Pradana</p>
   <div class="num">1234 5678 90</div>
   <canvas id="qr" width="170" height="170"></canvas>
-  <p>Pindai QR contoh di atas, atau salin nomor rekeningnya.</p>
+  <p>Pindai QR di atas, atau salin nomor rekeningnya.</p>
   <div class="btnrow">
     <button class="btn" id="copyRek"><svg class="ic"><use href="#i-copy"/></svg>Salin Nomor Rekening</button>
     <button class="btn alt" id="giftDone"><svg class="ic"><use href="#i-check"/></svg>Sudah Transfer</button>
@@ -765,7 +764,7 @@ function loadVideo(i,autoplay){
   vidIcon();
   if(autoplay)vid.play().catch(()=>{});
 }
-$('#vidList').innerHTML=videos.map((v,i)=>'<button class="vitem" data-i="'+i+'"><span class="vthumb"><img loading="lazy" src="https://assets.mixkit.co/videos/'+v.id+'/'+v.id+'-thumb-360-0.jpg" alt="'+v.title+'"><i><svg class="ic fill"><use href="#i-play"/></svg></i></span><span><b>'+v.title+'</b><span>Video contoh · ketuk untuk memutar</span></span></button>').join('');
+$('#vidList').innerHTML=videos.map((v,i)=>'<button class="vitem" data-i="'+i+'"><span class="vthumb"><img loading="lazy" src="https://assets.mixkit.co/videos/'+v.id+'/'+v.id+'-thumb-360-0.jpg" alt="'+v.title+'"><i><svg class="ic fill"><use href="#i-play"/></svg></i></span><span><b>'+v.title+'</b><span>Ketuk untuk memutar</span></span></button>').join('');
 $$('#vidList .vitem').forEach(b=>b.onclick=()=>{loadVideo(+b.dataset.i,true);$('.vwrap').scrollIntoView({behavior:'smooth',block:'start'});});
 function toggleVid(){vid.paused?vid.play().catch(()=>{}):vid.pause();}
 $('#vidPlay').onclick=toggleVid;
