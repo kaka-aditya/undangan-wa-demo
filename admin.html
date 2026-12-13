@@ -55,13 +55,14 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;strok
   <span><h1>Admin Undangan</h1><span class="sub">Arka &amp; Nadia · kelola tamu, ucapan, dan RSVP</span></span>
 </header>
 
-<div class="note"><b>Catatan data:</b> ucapan dan RSVP saat ini tersimpan di browser tamu masing-masing, belum ada database online. Jadi halaman ini hanya melihat data dari browser ini (misalnya ucapan yang dikirim dari HP/browser yang sama). Supaya semua ucapan &amp; RSVP tamu terkumpul di sini, langkah berikutnya pasang database online (seperti Upstash yang dipakai daftar tugas) — tinggal bilang saja kalau mau dipasang.</div>
+<div class="note" id="dataNote"><b>Catatan data:</b> ucapan dan RSVP saat ini tersimpan di browser tamu masing-masing, belum ada database online. Jadi halaman ini hanya melihat data dari browser ini (misalnya ucapan yang dikirim dari HP/browser yang sama). Supaya semua ucapan &amp; RSVP tamu terkumpul di sini, langkah berikutnya pasang database online (seperti Upstash yang dipakai daftar tugas) — tinggal bilang saja kalau mau dipasang.</div>
 
 <div class="stats">
   <div class="stat"><b id="stGuests">0</b><span>Tamu dibuat</span></div>
   <div class="stat"><b id="stSent">0</b><span>Sudah dikirim</span></div>
-  <div class="stat"><b id="stWishes">0</b><span>Ucapan masuk*</span></div>
-  <div class="stat"><b id="stRsvp">–</b><span>RSVP browser ini*</span></div>
+  <div class="stat"><b id="stWishes">0</b><span>Ucapan masuk</span></div>
+  <div class="stat"><b id="stRsvp">0</b><span>RSVP masuk</span></div>
+  <div class="stat"><b id="stPhotos">0</b><span>Foto tamu</span></div>
 </div>
 
 <section class="card">
@@ -74,14 +75,20 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;strok
 </section>
 
 <section class="card">
-  <h2><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Ucapan Masuk*</h2>
-  <p class="muted">Dari browser ini saja, sesuai catatan data di atas.</p>
+  <h2><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Ucapan Masuk</h2>
+  <p class="muted" id="wishNote">Memuat data…</p>
   <div id="wishList"></div>
 </section>
 
 <section class="card">
-  <h2><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>RSVP*</h2>
+  <h2><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>RSVP Masuk</h2>
   <div id="rsvpBox"></div>
+</section>
+
+<section class="card">
+  <h2><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Foto Kiriman Tamu</h2>
+  <p class="muted">Foto yang dikirim tamu lewat tombol lampiran/kamera di chat undangan.</p>
+  <div id="photoBox"></div>
 </section>
 
 <section class="card">
@@ -96,7 +103,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;strok
   <button class="btn" id="saveSet"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Simpan Pengaturan</button>
 </section>
 
-<p class="muted" style="margin-top:16px">* Data browser ini saja, belum tersinkron online.</p>
+
 </div>
 <div id="toast"></div>
 <script>
@@ -155,31 +162,79 @@ $('#genBtn').onclick=()=>{
 
 let wishes=[];try{wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[]');}catch(e){wishes=[];}
 if(!Array.isArray(wishes))wishes=[];
+let rsvps=[],photos=[],online=false;
 const isSeed=w=>w.n==='Rani & Dimas'&&w.tm==='09.05';
+const fmtTs=ts=>ts?new Date(ts).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).replace(':','.'):'';
+async function delOnline(type,id){const r=await fetch('/api/data',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,id})});if(!r.ok)throw new Error('gagal');}
 function renderWishes(){
   const box=$('#wishList');
   box.innerHTML=wishes.length?wishes.map((w,i)=>
     '<div class="row"><span class="ava">'+esc(((w.n||'T').trim().charAt(0)||'T').toUpperCase())+'</span>'
     +'<span class="mid"><b>'+esc(w.n)+(isSeed(w)?'<span class="tag grey">CONTOH</span>':'')+'</b><p>'+esc(w.t)+'</p>'
-    +'<span class="link">'+esc(w.tm||'')+'</span></span>'
+    +'<span class="link">'+esc(w.tm||fmtTs(w.ts))+'</span></span>'
     +'<span class="acts"><button class="btn danger small" data-del-wish="'+i+'">Hapus</button></span></div>').join('')
-  :'<p class="empty">Belum ada ucapan di browser ini. Ucapan dari HP tamu tidak masuk ke sini sampai database online dipasang.</p>';
-  box.querySelectorAll('[data-del-wish]').forEach(b=>b.onclick=()=>{wishes.splice(+b.dataset.delWish,1);localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();renderStats();toast('Ucapan dihapus');});
+  :'<p class="empty">Belum ada ucapan masuk'+(online?' dari tamu.':' di browser ini.')+'</p>';
+  box.querySelectorAll('[data-del-wish]').forEach(b=>b.onclick=async()=>{const w=wishes[+b.dataset.delWish];
+    try{if(online&&w.id)await delOnline('wish',w.id);}catch(e){toast('Gagal menghapus online');return;}
+    wishes.splice(+b.dataset.delWish,1);
+    if(!online)localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));
+    renderWishes();renderStats();toast('Ucapan dihapus');});
 }
-
 function renderRsvp(){
+  if(online){
+    $('#rsvpBox').innerHTML=rsvps.length?rsvps.map((r,i)=>
+      '<div class="row"><span class="ava">'+esc(((r.n||'T').trim().charAt(0)||'T').toUpperCase())+'</span>'
+      +'<span class="mid"><b>'+esc(r.n)+'<span class="tag">'+esc(r.status)+'</span></b>'
+      +'<span class="link">'+esc(fmtTs(r.ts))+(r.count>1?' · '+r.count+' orang':'')+'</span></span>'
+      +'<span class="acts"><button class="btn danger small" data-del-rsvp="'+i+'">Hapus</button></span></div>').join('')
+    :'<p class="empty">Belum ada RSVP masuk dari tamu.</p>';
+    $('#rsvpBox').querySelectorAll('[data-del-rsvp]').forEach(b=>b.onclick=async()=>{
+      try{await delOnline('rsvp',rsvps[+b.dataset.delRsvp].id);}catch(e){toast('Gagal menghapus online');return;}
+      rsvps.splice(+b.dataset.delRsvp,1);renderRsvp();renderStats();toast('RSVP dihapus');});
+    return;
+  }
   const v=localStorage.getItem('rsvp-arka-nadia');
   $('#rsvpBox').innerHTML=v
-    ?'<div class="row"><span class="ava"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mid"><b>'+esc(v)+'</b><p class="muted">Konfirmasi tersimpan di browser ini. RSVP dari HP tamu belum terkumpul di sini.</p></span></div>'
-    :'<p class="empty">Belum ada RSVP di browser ini. RSVP dari HP tamu belum terkumpul di sini sampai database online dipasang.</p>';
-  return v;
+    ?'<div class="row"><span class="ava"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mid"><b>'+esc(v)+'</b><p class="muted">Konfirmasi tersimpan di browser ini (database online belum aktif).</p></span></div>'
+    :'<p class="empty">Belum ada RSVP di browser ini (database online belum aktif).</p>';
+}
+function renderPhotos(){
+  const box=$('#photoBox');
+  const valid=photos.filter(p=>/^data:image\/(jpeg|png|webp);base64,/.test(p.dataUrl||''));
+  box.innerHTML=valid.length
+    ?'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px">'
+      +valid.map(p=>'<figure style="margin:0"><img loading="lazy" src="'+p.dataUrl+'" alt="Foto dari '+esc(p.n)+'" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block">'
+      +'<figcaption class="muted" style="font-size:12.5px;margin-top:5px"><b>'+esc(p.n)+'</b><br>'+esc(fmtTs(p.ts))+'</figcaption>'
+      +'<button class="btn danger small" data-del-photo="'+esc(p.id)+'" style="margin-top:6px">Hapus</button></figure>').join('')+'</div>'
+    :'<p class="empty">'+(online?'Belum ada foto kiriman tamu.':'Foto tamu masuk ke sini setelah database online aktif.')+'</p>';
+  box.querySelectorAll('[data-del-photo]').forEach(b=>b.onclick=async()=>{
+    try{await delOnline('photo',b.dataset.delPhoto);}catch(e){toast('Gagal menghapus online');return;}
+    photos=photos.filter(p=>p.id!==b.dataset.delPhoto);renderPhotos();renderStats();toast('Foto dihapus');});
 }
 function renderStats(){
   $('#stGuests').textContent=guests.length;
   $('#stSent').textContent=guests.filter(g=>g.sent).length;
   $('#stWishes').textContent=wishes.filter(w=>!isSeed(w)).length;
-  const v=localStorage.getItem('rsvp-arka-nadia');
-  $('#stRsvp').textContent=v||'–';
+  $('#stRsvp').textContent=online?rsvps.length:(localStorage.getItem('rsvp-arka-nadia')?1:0);
+  $('#stPhotos').textContent=photos.length;
 }
-renderGuests();renderWishes();renderRsvp();renderStats();
+async function loadOnline(){
+  try{
+    const r=await fetch('/api/data');
+    const d=r.ok?await r.json():null;
+    if(d&&d.ok){
+      online=true;wishes=d.wishes||[];rsvps=d.rsvps||[];photos=d.photos||[];
+      $('#dataNote').innerHTML='<b>Database online aktif.</b> Ucapan, RSVP, dan foto kiriman tamu dari HP mana pun terkumpul di halaman ini.';
+      $('#wishNote').textContent='Dari semua tamu, tersimpan di database online.';
+    }else{
+      $('#dataNote').innerHTML='<b>Database online belum aktif.</b> Kode API sudah terpasang, tinggal hubungkan Upstash Redis di dashboard Vercel (project undangan-wa-demo → Storage → Create Database → Upstash Redis → Connect → Redeploy). Sementara ini halaman hanya melihat data browser ini.';
+      $('#wishNote').textContent='Dari browser ini saja, database online belum aktif.';
+    }
+  }catch(e){
+    $('#dataNote').innerHTML='<b>Database online belum terjangkau.</b> Sementara ini halaman hanya melihat data browser ini.';
+    $('#wishNote').textContent='Dari browser ini saja.';
+  }
+  renderWishes();renderRsvp();renderPhotos();renderStats();
+}
+renderGuests();renderWishes();renderRsvp();renderPhotos();renderStats();loadOnline();
 </script></body></html>

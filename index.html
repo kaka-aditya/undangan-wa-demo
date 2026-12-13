@@ -431,6 +431,11 @@ body.dark nav button.on .nic{color:#7fd8bd}
     <div class="vmeta"><b id="vidTitle"></b><p id="vidDesc"></p></div>
   </div>
   <div class="vlist" id="vidList"></div>
+  <div class="card" id="guestPhotosCard" hidden>
+    <h2><span class="hic"><svg class="ic"><use href="#i-camera"/></svg></span>Foto dari Tamu</h2>
+    <p class="muted">Kiriman foto kenangan dari para tamu undangan.</p>
+    <div id="guestPhotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px"></div>
+  </div>
 </section>
 
 <!-- PANGGILAN / INFO -->
@@ -664,7 +669,23 @@ function sendMsg(){const v=$('#msg').value.trim();if(!v)return;$('#msg').value='
 $('#sendBtn').onclick=sendMsg;
 $('#msg').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
 $('#emojiBtn').onclick=()=>{bubble('<span class="sticker"><svg class="ic fill"><use href="#i-heart"/></svg>Untuk Arka &amp; Nadia</span>',true).scrollIntoView({behavior:'smooth',block:'end'});reply('Terima kasih kiriman hatinya. Semoga kebahagiaan yang sama kembali kepadamu.');};
-function pickPhoto(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bubble('<img src="'+r.result+'" alt="Foto kiriman tamu">Foto kenangan dari tamu',true).scrollIntoView({behavior:'smooth',block:'end'});reply('Wah, terima kasih fotonya. Nanti kami pajang di album kenangan.');};r.readAsDataURL(f);input.value='';}
+/* Database online: kirim ucapan/RSVP/foto ke /api/data (gagal diam-diam bila belum aktif) */
+function postOnline(type,payload){try{fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type},payload))}).catch(()=>{});}catch(e){}}
+function pickPhoto(input){const f=input.files[0];input.value='';if(!f)return;
+  const url=URL.createObjectURL(f);const img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);
+    const max=1024,scale=Math.min(1,max/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    let dataUrl=c.toDataURL('image/jpeg',0.72);
+    if(dataUrl.length>480000)dataUrl=c.toDataURL('image/jpeg',0.5);
+    bubble('<img src="'+dataUrl+'" alt="Foto kiriman tamu">Foto kenangan dari tamu',true).scrollIntoView({behavior:'smooth',block:'end'});
+    reply('Wah, terima kasih fotonya. Nanti kami pajang di album kenangan.');
+    postOnline('photo',{name:guest||'Tamu Undangan',dataUrl});
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('Foto tidak bisa dibaca, coba foto lain ya');};
+  img.src=url;
+}
 $('#attachBtn').onclick=()=>$('#filePick').click();
 $('#cameraBtn').onclick=()=>$('#camPick').click();
 $('#filePick').onchange=e=>pickPhoto(e.target);
@@ -794,7 +815,7 @@ $('#calResepsi').onclick=()=>ics('Resepsi Arka & Nadia','Gedung Serbaguna Melati
 const savedRsvp=localStorage.getItem('rsvp-arka-nadia');
 function markRsvp(v){$$('.rsvp button').forEach(b=>b.classList.toggle('sel',b.dataset.rsvp===v));$('#rsvpStatus').textContent=v?('Konfirmasi tersimpan: '+v+'. Terima kasih.'):'';}
 markRsvp(savedRsvp);
-$$('.rsvp button').forEach(b=>b.onclick=()=>{localStorage.setItem('rsvp-arka-nadia',b.dataset.rsvp);markRsvp(b.dataset.rsvp);toast('RSVP tersimpan: '+b.dataset.rsvp);});
+$$('.rsvp button').forEach(b=>b.onclick=()=>{localStorage.setItem('rsvp-arka-nadia',b.dataset.rsvp);markRsvp(b.dataset.rsvp);toast('RSVP tersimpan: '+b.dataset.rsvp);postOnline('rsvp',{name:guest||'Tamu Undangan',status:b.dataset.rsvp,count:1});});
 
 /* Ucapan: tiap tamu jadi KARTU UCAPAN atas namanya di room mempelai */
 let wishes;
@@ -851,6 +872,7 @@ renderWishCards(false);
 renderGuestRows();
 function addWish(n,t,fromFab){
   wishes.unshift({n,t,tm:now()});
+  postOnline('wish',{name:n,text:t});
   localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));
   renderWishes();
   renderWishCards(false);
@@ -891,6 +913,21 @@ $$('.faq>button').forEach(b=>b.onclick=()=>{const f=b.parentElement,open=f.class
 addEventListener('scroll',()=>{$('#topBtn').style.display=scrollY>500?'grid':'none';});
 $('#topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 setInterval(()=>{if(roomOpen)$('#presence').textContent=Math.random()>.5?'online':'terakhir dilihat baru saja';},20000);
+
+/* Muat ucapan + foto tamu dari database online (bila aktif) */
+fetch('/api/data').then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.ok)return;
+  const seen=new Set(wishes.map(w=>normName(w.n)+'|'+w.t));
+  let added=false;
+  (d.wishes||[]).forEach(w=>{const k=normName(w.n)+'|'+w.t;if(seen.has(k))return;seen.add(k);
+    wishes.push({n:w.n,t:w.t,tm:new Date(w.ts||Date.now()).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.')});added=true;});
+  if(added){renderWishes();renderGuestRows();}
+  const photos=(d.photos||[]).filter(p=>/^data:image\/(jpeg|png|webp);base64,/.test(p.dataUrl||''));
+  if(photos.length){
+    $('#guestPhotosCard').hidden=false;
+    $('#guestPhotos').innerHTML=photos.map(p=>'<figure style="margin:0"><img loading="lazy" src="'+p.dataUrl+'" alt="Foto dari '+esc(p.n)+'" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block"><figcaption class="muted" style="font-size:12px;margin-top:4px">'+esc(p.n)+'</figcaption></figure>').join('');
+  }
+}).catch(()=>{});
 
 /* Pengaturan dari admin.html (browser yang sama) */
 try{const st=JSON.parse(localStorage.getItem('admin-settings-arka-nadia')||'null');
