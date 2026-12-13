@@ -213,6 +213,9 @@ body.dark .crow .ctime.unread{color:#25d366}
 .crow .badge{min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:#25d366;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
 .crow .pinmark{color:var(--sub);display:inline-flex;flex:0 0 auto}
 .crow .pinmark svg{width:15px;height:15px;transform:rotate(35deg)}
+#guestRows .crow:last-child .cmid{border-bottom:0}
+.crow.newrow{background:var(--wa-soft)}
+.bub.wishcard.flash{outline:2px solid var(--wa);outline-offset:2px}
 .archived{display:flex;align-items:center;gap:13px;padding:11px 6px;color:var(--sub);font-size:14.5px;font-weight:600}
 .archived .aic{width:52px;display:grid;place-items:center;color:var(--sage)}
 #fabNew{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 224px));width:58px;height:58px;border-radius:19px;background:var(--wa);color:#fff;display:none;place-items:center;z-index:21;box-shadow:0 6px 18px rgba(0,168,132,.38)}
@@ -343,27 +346,7 @@ body.dark nav button.on .nic{color:#7fd8bd}
       <span class="cprev"><span id="rowPreview">Assalamu'alaikum, kami mengundang Bapak/Ibu/Saudara/i ke pernikahan kami</span><span class="pinmark"><svg class="ic"><use href="#i-pin"/></svg></span><span class="badge" id="rowBadge">3</span></span>
     </span>
   </button>
-  <button class="crow" data-row="info">
-    <span class="cava soft"><svg class="ic"><use href="#i-cal"/></svg></span>
-    <span class="cmid">
-      <span class="ctop"><b>Info Acara</b><span class="ctime">09.01</span></span>
-      <span class="cprev"><span>Akad 08.00 WIB · Resepsi 11.00–14.00 WIB, Bandung</span></span>
-    </span>
-  </button>
-  <button class="crow" data-row="rsvp">
-    <span class="cava soft"><svg class="ic"><use href="#i-check"/></svg></span>
-    <span class="cmid">
-      <span class="ctop"><b>Konfirmasi Kehadiran</b><span class="ctime">09.01</span></span>
-      <span class="cprev"><span>Bantu kami menyiapkan tempat dan hidangan terbaik</span></span>
-    </span>
-  </button>
-  <button class="crow" data-row="story">
-    <span class="cava soft"><svg class="ic"><use href="#i-heart"/></svg></span>
-    <span class="cmid">
-      <span class="ctop"><b>Kisah Kami</b><span class="ctime">09.00</span></span>
-      <span class="cprev"><span>Dari awal bertemu 2021 sampai menuju halal 2027</span></span>
-    </span>
-  </button>
+  <div id="guestRows"></div>
 </div>
 <div id="chatRoom" hidden>
   <div class="roomtop"><button class="backbtn" id="roomBack"><svg class="ic"><use href="#i-left"/></svg>Chat</button><span>Detail acara dari mempelai</span></div>
@@ -591,19 +574,14 @@ function closeRoom(){
   $('#inputbar').classList.remove('on');$('#fabNew').classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function openWish(){$('#wishModal').classList.add('on');setTimeout(()=>$('#wishText').focus(),120);}
+let wishFromRoom=false;
+function openWish(fromRoom){wishFromRoom=!!fromRoom;$('#wishModal').classList.add('on');setTimeout(()=>$('#wishText').focus(),120);}
 function closeWish(){$('#wishModal').classList.remove('on');}
 $('#roomBack').onclick=closeRoom;
-$('#fabNew').onclick=openWish;
+$('#fabNew').onclick=()=>openWish(false);
 $('#wishClose').onclick=closeWish;
 $('#wishModal').addEventListener('click',e=>{if(e.target.id==='wishModal')closeWish();});
-$$('.crow').forEach(r=>r.onclick=()=>{
-  const a=r.dataset.row;
-  if(a==='room')openRoom();
-  if(a==='info'){goPage('info');setTimeout(()=>$('#cardAkad').scrollIntoView({behavior:'smooth'}),80);}
-  if(a==='rsvp'){goPage('info');setTimeout(()=>$('#cardRsvp').scrollIntoView({behavior:'smooth'}),80);}
-  if(a==='story')goPage('momen');
-});
+$$('.crow[data-row="room"]').forEach(r=>r.onclick=openRoom);
 $('#chatSearch').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   $$('.crow').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
@@ -617,7 +595,7 @@ $$('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 $$('.chip').forEach(c=>c.onclick=()=>{
   const a=c.dataset.act;
   if(a==='rsvp'){goPage('info');setTimeout(()=>$('#cardRsvp').scrollIntoView({behavior:'smooth'}),80);}
-  if(a==='wish'){openWish();}
+  if(a==='wish'){openWish(true);}
   if(a==='loc'){goPage('info');setTimeout(()=>$('#cardAkad').scrollIntoView({behavior:'smooth'}),80);}
   if(a==='gift'){openGift();}
   if(a==='story'){goPage('momen');}
@@ -775,26 +753,66 @@ function wishCardHtml(w){
 function renderWishCards(scroll){
   $$('#chatFlow .wishcard').forEach(el=>el.remove());
   let last=null;
-  [...wishes].reverse().forEach(w=>{last=bubble(wishCardHtml(w),true,w.tm||'09.05','wishcard');});
+  [...wishes].reverse().forEach(w=>{last=bubble(wishCardHtml(w),true,w.tm||'09.05','wishcard');last.dataset.wishName=normName(w.n);});
   if(scroll&&last)last.scrollIntoView({behavior:'smooth',block:'end'});
   return last;
 }
 function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+esc((w.n||'T').trim().charAt(0).toUpperCase())+'</span><span><b>'+esc(w.n)+'</b><p>'+esc(w.t)+'</p></span></div>').join('');}
+function normName(n){return String(n||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function isSeedWish(w){return w.n==='Rani & Dimas'&&w.tm==='09.05';}
+function guestGroups(){
+  const seen=new Map();
+  wishes.forEach(w=>{if(isSeedWish(w))return;const k=normName(w.n);if(!k)return;
+    if(!seen.has(k))seen.set(k,{name:w.n.trim(),last:w,count:0});
+    seen.get(k).count++;});
+  return [...seen.values()];
+}
+function renderGuestRows(highlightName){
+  const groups=guestGroups();
+  $('#guestRows').innerHTML=groups.map(g=>{
+    const initial=esc((g.name||'T').trim().charAt(0).toUpperCase()||'T');
+    return '<button class="crow guestrow'+(highlightName&&normName(g.name)===normName(highlightName)?' newrow':'')+'" data-guest="'+esc(normName(g.name))+'">'
+      +'<span class="cava">'+initial+'</span>'
+      +'<span class="cmid"><span class="ctop"><b>'+esc(g.name)+'</b><span class="ctime">'+esc(g.last.tm||'')+'</span></span>'
+      +'<span class="cprev"><span>'+esc(g.last.t)+'</span></span></span></button>';
+  }).join('');
+  $$('#guestRows .guestrow').forEach(r=>r.onclick=()=>openGuestCard(r.dataset.guest));
+  const q=$('#chatSearch').value.trim().toLowerCase();
+  if(q)$$('.crow').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});
+  if(highlightName)setTimeout(()=>$$('#guestRows .newrow').forEach(r=>r.classList.remove('newrow')),2600);
+}
+function openGuestCard(key){
+  goPage('chat');openRoom();
+  const cards=$$('#chatFlow .wishcard').filter(el=>el.dataset.wishName===key);
+  const card=cards[cards.length-1];
+  if(card){setTimeout(()=>{card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),2200);},350);}
+}
 renderWishes();
 renderWishCards(false);
-function addWish(n,t){
+renderGuestRows();
+function addWish(n,t,fromFab){
   wishes.unshift({n,t,tm:now()});
   localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));
   renderWishes();
+  renderWishCards(false);
+  renderGuestRows(n);
+  if(fromFab){
+    goPage('chat');
+    roomOpen=false;
+    $('#chatRoom').hidden=true;$('#chatList').hidden=false;
+    $('#inputbar').classList.remove('on');$('#fabNew').classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+    toast('Pesan terkirim. Chat '+n+' muncul di daftar.');
+    return;
+  }
   greeted=true;
   goPage('chat');openRoom();
-  $('#rowPreview').textContent='Anda: '+t;$('#rowTime').textContent=now();
   renderWishCards(true);
   reply('Aamiin, terima kasih banyak ucapan dan doanya, '+esc(n)+'. Semoga kebaikan yang sama kembali kepadamu.');
   toast('Ucapan terkirim, terima kasih.');
 }
 $('#wishSend').onclick=()=>{const n=$('#wishName').value.trim()||guest||'Tamu Undangan',t=$('#wishText').value.trim();if(!t){toast('Tulis ucapannya dulu ya');return;}
-$('#wishText').value='';closeWish();addWish(n,t);};
+$('#wishText').value='';closeWish();addWish(n,t,!wishFromRoom);};
 
 /* Amplop digital */
 function drawQr(){const c=$('#qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,170,170);c.fillStyle='#1f2c34';let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
