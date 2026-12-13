@@ -130,6 +130,32 @@ body.dark .tl .more{color:#7fd8bd}
 .grid button{border-radius:14px;overflow:hidden;padding:0;border:1px solid var(--line)}
 .grid img{width:100%;height:168px;object-fit:cover}
 .grid button:first-child{grid-column:1/-1}.grid button:first-child img{height:228px}
+/* VIDEO ala WA */
+.vwrap{background:#101614;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:13px}
+.vstage{position:relative;aspect-ratio:16/10;background:#101614}
+.vstage video{width:100%;height:100%;object-fit:cover;display:block}
+.vbig{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,transparent 55%,rgba(16,22,20,.45))}
+.vbig span{width:66px;height:66px;border-radius:50%;background:rgba(0,168,132,.92);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.vbig svg{width:30px;height:30px;margin-left:3px}
+.vbig.hide{display:none}
+.vbar{display:flex;align-items:center;gap:4px;padding:7px 10px;background:var(--card)}
+.vbar button{width:40px;height:40px;border-radius:50%;color:var(--wa-deep);display:grid;place-items:center;flex:0 0 auto}
+body.dark .vbar button{color:#7fd8bd}
+.vbar button:active{background:var(--wa-soft)}
+.vbar input[type=range]{flex:1;accent-color:var(--wa);height:4px;min-width:0}
+.vtime{font-size:11.5px;color:var(--sub);white-space:nowrap;padding:0 3px}
+.vmeta{padding:2px 16px 15px;background:var(--card)}
+.vmeta b{font-size:15.5px;font-weight:600;display:block}
+.vmeta p{font-size:13.5px;color:var(--sub);line-height:1.55;margin-top:3px}
+.vlist{display:flex;flex-direction:column;gap:9px}
+.vitem{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px;box-shadow:var(--shadow);width:100%}
+.vitem.on{border-color:var(--wa);background:var(--wa-soft)}
+.vitem .vthumb{position:relative;width:104px;height:64px;border-radius:11px;overflow:hidden;flex:0 0 auto}
+.vitem .vthumb img{width:100%;height:100%;object-fit:cover}
+.vitem .vthumb i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(16,22,20,.28)}
+.vitem .vthumb svg{width:22px;height:22px}
+.vitem b{font-size:14.5px;font-weight:600;display:block;line-height:1.4}
+.vitem span{font-size:12.5px;color:var(--sub)}
 /* FORM */
 label{display:block;font-size:13px;color:var(--sub);margin:11px 0 5px}
 input[type=text],textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--cream);color:var(--ink);outline:none}
@@ -222,6 +248,11 @@ body.dark nav button.on .nic{color:#7fd8bd}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14.5" rx="2.2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.8-4.8 3.2 3.2 2.8-2.8 3.2 3.4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path d="m15.5 9.5 5 5M20.5 9.5l-5 5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4.5A.5.5 0 0 1 4.5 4H9M15 4h4.5a.5.5 0 0 1 .5.5V9M20 15v4.5a.5.5 0 0 1-.5.5H15M9 20H4.5A.5.5 0 0 1 4 19.5V15"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
@@ -274,6 +305,16 @@ body.dark nav button.on .nic{color:#7fd8bd}
     <button class="chip" data-act="gift"><svg class="ic"><use href="#i-gift"/></svg>Amplop Digital</button>
     <button class="chip" data-act="story"><svg class="ic"><use href="#i-heart"/></svg>Kisah Kami</button>
   </div>
+  <div class="card" id="cardWish">
+    <h2><span class="hic"><svg class="ic"><use href="#i-mail"/></svg></span>Kirim Ucapan Selamat</h2>
+    <label for="wishName">Nama kamu</label>
+    <input type="text" id="wishName" placeholder="Tulis namamu">
+    <label for="wishText">Ucapan &amp; doa</label>
+    <textarea id="wishText" rows="3" placeholder="Barakallahu lakuma..."></textarea>
+    <div class="btnrow"><button class="btn" id="wishSend"><svg class="ic"><use href="#i-send"/></svg>Kirim Ucapan</button></div>
+    <div id="wishList" style="margin-top:8px"></div>
+  </div>
+
 </section>
 
 <!-- PEMBARUAN / MOMEN -->
@@ -283,11 +324,26 @@ body.dark nav button.on .nic{color:#7fd8bd}
   <div class="tl" id="timeline"></div>
 </section>
 
-<!-- KOMUNITAS / GALERI + UCAPAN -->
+<!-- KOMUNITAS / VIDEO -->
 <section class="page" id="page-galeri">
-  <span class="day">GALERI FOTO</span>
-  <div class="grid" id="gallery"></div>
-  <p style="text-align:center;color:var(--sub);font-size:13px;margin-top:12px">Ketuk foto untuk memperbesar</p>
+  <span class="day">VIDEO KAMI</span>
+  <div class="vwrap">
+    <div class="vstage">
+      <video id="vid" playsinline preload="metadata" poster="https://assets.mixkit.co/videos/5205/5205-thumb-360-0.jpg"></video>
+      <button class="vbig" id="vidBig" aria-label="Putar video"><span><svg class="ic fill"><use href="#i-play"/></svg></span></button>
+    </div>
+    <div class="vbar">
+      <button id="vidPlay" aria-label="Putar atau jeda"><svg class="ic fill"><use href="#i-play"/></svg></button>
+      <span class="vtime" id="vidCur">0:00</span>
+      <input type="range" id="vidSeek" min="0" max="100" value="0" aria-label="Geser posisi video">
+      <span class="vtime" id="vidDur">0:00</span>
+      <button id="vidMute" aria-label="Bisukan atau bunyikan"><svg class="ic"><use href="#i-vol"/></svg></button>
+      <button id="vidFull" aria-label="Layar penuh"><svg class="ic"><use href="#i-full"/></svg></button>
+    </div>
+    <div class="vmeta"><b id="vidTitle"></b><p id="vidDesc"></p></div>
+  </div>
+  <div class="vlist" id="vidList"></div>
+  <p style="text-align:center;color:var(--sub);font-size:12.5px;margin-top:12px">Video contoh dari Mixkit (bebas pakai)</p>
 </section>
 
 <!-- PANGGILAN / INFO -->
@@ -323,16 +379,6 @@ body.dark nav button.on .nic{color:#7fd8bd}
       <button data-rsvp="Tidak Hadir"><svg class="ic"><use href="#i-x"/></svg>Tidak Hadir</button>
     </div>
     <p class="muted" id="rsvpStatus" style="margin-top:10px"></p>
-  </div>
-
-  <div class="card" id="cardWish">
-    <h2><span class="hic"><svg class="ic"><use href="#i-mail"/></svg></span>Kirim Ucapan Selamat</h2>
-    <label for="wishName">Nama kamu</label>
-    <input type="text" id="wishName" placeholder="Tulis namamu">
-    <label for="wishText">Ucapan &amp; doa</label>
-    <textarea id="wishText" rows="3" placeholder="Barakallahu lakuma..."></textarea>
-    <div class="btnrow"><button class="btn" id="wishSend"><svg class="ic"><use href="#i-send"/></svg>Kirim Ucapan</button></div>
-    <div id="wishList" style="margin-top:8px"></div>
   </div>
 
   <div class="card">
@@ -437,7 +483,7 @@ $('#themeBtn').onclick=e=>{const dark=document.body.classList.toggle('dark');e.c
 $('#shareBtn').onclick=async()=>{const data={title:'Undangan Arka & Nadia',text:'Undangan pernikahan Arka & Nadia, Minggu 20 Juni 2027',url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{await navigator.clipboard.writeText(location.href);toast('Link undangan tersalin, siap dibagikan');}};
 
 /* Navigasi tab WA baru */
-function goPage(name){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));$('#inputbar').classList.toggle('on',name==='chat');window.scrollTo({top:0,behavior:'smooth'});}
+function goPage(name){if(name!=='galeri'&&window.__vid&&!window.__vid.paused)window.__vid.pause();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));$('#inputbar').classList.toggle('on',name==='chat');window.scrollTo({top:0,behavior:'smooth'});}
 $$('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 $('#inputbar').classList.add('on');
 
@@ -445,7 +491,7 @@ $('#inputbar').classList.add('on');
 $$('.chip').forEach(c=>c.onclick=()=>{
   const a=c.dataset.act;
   if(a==='rsvp'){goPage('info');setTimeout(()=>$('#cardRsvp').scrollIntoView({behavior:'smooth'}),80);}
-  if(a==='wish'){goPage('info');setTimeout(()=>{$('#cardWish').scrollIntoView({behavior:'smooth'});$('#wishText').focus();},80);}
+  if(a==='wish'){goPage('chat');setTimeout(()=>{$('#cardWish').scrollIntoView({behavior:'smooth',block:'center'});$('#wishText').focus();},80);}
   if(a==='loc'){goPage('info');setTimeout(()=>$('#cardAkad').scrollIntoView({behavior:'smooth'}),80);}
   if(a==='gift'){openGift();}
   if(a==='story'){goPage('momen');}
@@ -535,15 +581,42 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')svPrev();
 });
 
-/* Galeri + lightbox */
-const photos=['photo-1519741497674-611481863552','photo-1511285560929-80b456fea0bc','photo-1465495976277-4387d4b0b4c6','photo-1522673607200-164d1b6ce486','photo-1583939003579-730e3918a45a','photo-1529634806980-85c3dd6d34ac'];
-$('#gallery').innerHTML=photos.map((p,i)=>'<button data-i="'+i+'"><img loading="lazy" src="https://images.unsplash.com/'+p+'?w=700&q=80" alt="Galeri '+(i+1)+'"></button>').join('');
-let lbI=0;
-function showLb(){$('#lbImg').src='https://images.unsplash.com/'+photos[lbI]+'?w=1100&q=85';$('#lbCount').textContent=(lbI+1)+' / '+photos.length;}
-$$('#gallery button').forEach(b=>b.onclick=()=>{lbI=+b.dataset.i;showLb();$('#lightbox').classList.add('on');});
-$('#lbPrev').onclick=()=>{lbI=(lbI-1+photos.length)%photos.length;showLb();};
-$('#lbNext').onclick=()=>{lbI=(lbI+1)%photos.length;showLb();};
-$('#lbClose').onclick=()=>$('#lightbox').classList.remove('on');
+/* Video Komunitas (stok Mixkit bebas pakai) */
+const videos=[
+{id:5205,title:'Buket untuk Hari Bahagia',desc:'Buket bunga yang dibawa pengantin wanita di hari pernikahannya.'},
+{id:4507,title:'Lamaran di Taman',desc:'Momen menyampaikan niat baik dengan cincin dan buket bunga.'},
+{id:18205,title:'Persiapan Pengantin Pria',desc:'Sentuhan terakhir sebelum akad, dibantu keluarga tercinta.'},
+{id:51222,title:'Mencoba Gaun Pengantin',desc:'Deg-degan pertama kali melihat diri dengan gaun pengantin.'}];
+const vid=$('#vid');window.__vid=vid;
+let vidI=0;
+function fmtT(sec){if(!isFinite(sec))return '0:00';sec=Math.floor(sec);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function vidIcon(){$('#vidPlay').innerHTML='<svg class="ic fill"><use href="#i-'+(vid.paused?'play':'pause')+'"/></svg>';$('#vidBig').classList.toggle('hide',!vid.paused);}
+function loadVideo(i,autoplay){
+  vidI=i;const v=videos[i];
+  vid.src='https://assets.mixkit.co/videos/'+v.id+'/'+v.id+'-720.mp4';
+  vid.poster='https://assets.mixkit.co/videos/'+v.id+'/'+v.id+'-thumb-360-0.jpg';
+  $('#vidTitle').textContent=v.title;
+  $('#vidDesc').textContent=v.desc;
+  $('#vidSeek').value=0;$('#vidCur').textContent='0:00';$('#vidDur').textContent='0:00';
+  $$('#vidList .vitem').forEach((el,j)=>el.classList.toggle('on',j===i));
+  vidIcon();
+  if(autoplay)vid.play().catch(()=>{});
+}
+$('#vidList').innerHTML=videos.map((v,i)=>'<button class="vitem" data-i="'+i+'"><span class="vthumb"><img loading="lazy" src="https://assets.mixkit.co/videos/'+v.id+'/'+v.id+'-thumb-360-0.jpg" alt="'+v.title+'"><i><svg class="ic fill"><use href="#i-play"/></svg></i></span><span><b>'+v.title+'</b><span>Video contoh · ketuk untuk memutar</span></span></button>').join('');
+$$('#vidList .vitem').forEach(b=>b.onclick=()=>{loadVideo(+b.dataset.i,true);$('.vwrap').scrollIntoView({behavior:'smooth',block:'start'});});
+function toggleVid(){vid.paused?vid.play().catch(()=>{}):vid.pause();}
+$('#vidPlay').onclick=toggleVid;
+$('#vidBig').onclick=toggleVid;
+vid.addEventListener('click',toggleVid);
+vid.addEventListener('play',vidIcon);
+vid.addEventListener('pause',vidIcon);
+vid.addEventListener('ended',()=>{if(vidI<videos.length-1)loadVideo(vidI+1,true);else vidIcon();});
+vid.addEventListener('loadedmetadata',()=>{$('#vidDur').textContent=fmtT(vid.duration);});
+vid.addEventListener('timeupdate',()=>{$('#vidCur').textContent=fmtT(vid.currentTime);if(vid.duration)$('#vidSeek').value=vid.currentTime/vid.duration*100;});
+$('#vidSeek').addEventListener('input',e=>{if(vid.duration)vid.currentTime=e.target.value/100*vid.duration;});
+$('#vidMute').onclick=()=>{vid.muted=!vid.muted;$('#vidMute').innerHTML='<svg class="ic"><use href="#i-'+(vid.muted?'mute':'vol')+'"/></svg>';toast(vid.muted?'Video dibisukan':'Suara video aktif');};
+$('#vidFull').onclick=()=>{const st=$('.vstage');if(document.fullscreenElement)document.exitFullscreen();else if(st.requestFullscreen)st.requestFullscreen();else if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();};
+loadVideo(0,false);
 
 /* Salin alamat & kalender */
 async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg);}catch(e){toast(t);}}
@@ -566,7 +639,10 @@ let wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[{"n":"Rani & 
 function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+w.n.trim().charAt(0).toUpperCase().replace(/</g,'')+'</span><span><b>'+w.n.replace(/</g,'&lt;')+'</b><p>'+w.t.replace(/</g,'&lt;')+'</p></span></div>').join('');}
 renderWishes();
 $('#wishSend').onclick=()=>{const n=$('#wishName').value.trim()||'Tamu Undangan',t=$('#wishText').value.trim();if(!t){toast('Tulis ucapannya dulu ya');return;}
-wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';toast('Ucapan terkirim, terima kasih.');};
+wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';
+bubble('<b>'+n.replace(/</g,'&lt;')+'</b><br>'+t.replace(/</g,'&lt;'),true);
+reply('Aamiin, terima kasih banyak ucapan dan doanya, '+n.replace(/</g,'&lt;')+'. Semoga kebaikan yang sama kembali kepadamu.');
+toast('Ucapan terkirim, terima kasih.');};
 
 /* Amplop digital */
 function drawQr(){const c=$('#qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,170,170);c.fillStyle='#1f2c34';let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
