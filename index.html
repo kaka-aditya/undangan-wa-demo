@@ -54,6 +54,19 @@ main{flex:1;padding:16px 14px 96px}
 .bub img{border-radius:9px;margin-bottom:9px}
 .bub h3{font-family:Georgia,serif;color:var(--wa-deep);font-size:22px;font-weight:600;margin-bottom:5px}
 body.dark .bub h3{color:#7fd8bd}
+.bub.wishcard{max-width:93%;margin-left:auto;background:linear-gradient(140deg,var(--cream),var(--wa-soft));border:1px solid #cfdfd2;border-radius:17px;border-top-right-radius:4px;padding:14px 15px 9px;box-shadow:0 2px 5px rgba(60,50,35,.08),0 10px 24px rgba(0,128,105,.10)}
+body.dark .bub.wishcard{border-color:#2c4a3e}
+.wc-head{display:flex;align-items:center;gap:11px;padding-bottom:10px;border-bottom:1px dashed #c4d8c9}
+body.dark .wc-head{border-bottom-color:#2c4a3e}
+.wc-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--wa));color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex:0 0 auto}
+.wc-who{flex:1;min-width:0}
+.wc-label{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:1.1px;color:var(--sage)}
+.wc-label svg{width:14px;height:14px}
+.wc-name{font-family:Georgia,serif;font-size:19px;font-weight:600;color:var(--wa-deep);line-height:1.25;overflow-wrap:anywhere}
+body.dark .wc-name{color:#7fd8bd}
+.wc-heart{color:var(--rose);display:inline-flex;flex:0 0 auto}
+.wc-heart svg{width:21px;height:21px}
+.wc-text{font-size:14.5px;line-height:1.65;padding-top:10px;overflow-wrap:anywhere}
 .bub .meta{display:flex;gap:8px;align-items:flex-start;margin-top:7px}
 .bub .meta svg{color:var(--sage);margin-top:2px}
 .count{display:flex;gap:8px;margin-top:11px}
@@ -545,8 +558,9 @@ if(guest){$('#guestName').textContent=guest;$('#wishName').value=guest;}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
 function now(){return new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');}
 const tick='<span class="tick"><svg class="ic"><use href="#i-tick"/></svg></span>';
-function bubble(html,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=html+'<span class="t">'+now()+(me?tick:'')+'</span>';$('#chatFlow').insertBefore(d,$('#typing'));d.scrollIntoView({behavior:'smooth',block:'end'});return d;}
-function reply(text){const tp=$('#typing');tp.classList.add('on');tp.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>{tp.classList.remove('on');bubble(text);},1100);}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function bubble(html,me,tm,cls){const d=document.createElement('div');d.className='bub'+(me?' me':'')+(cls?' '+cls:'');d.innerHTML=html+'<span class="t">'+(tm||now())+(me?tick:'')+'</span>';$('#chatFlow').insertBefore(d,$('#typing'));return d;}
+function reply(text){const tp=$('#typing');tp.classList.add('on');tp.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>{tp.classList.remove('on');bubble(text).scrollIntoView({behavior:'smooth',block:'end'});},1100);}
 
 /* Musik: nada lembut via WebAudio */
 let audioCtx,musicTimer,musicOn=false,noteI=0;
@@ -610,11 +624,11 @@ $$('.chip').forEach(c=>c.onclick=()=>{
 });
 
 /* Kirim pesan chat */
-function sendMsg(){const v=$('#msg').value.trim();if(!v)return;$('#msg').value='';bubble(v.replace(/</g,'&lt;'),true);reply('Terima kasih pesannya. Doa dan perhatianmu sangat berarti bagi kami. Sampai jumpa di hari bahagia kami ya.');}
+function sendMsg(){const v=$('#msg').value.trim();if(!v)return;$('#msg').value='';addWish(guest||'Tamu Undangan',v);}
 $('#sendBtn').onclick=sendMsg;
 $('#msg').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
-$('#emojiBtn').onclick=()=>{bubble('<span class="sticker"><svg class="ic fill"><use href="#i-heart"/></svg>Untuk Arka &amp; Nadia</span>',true);reply('Terima kasih kiriman hatinya. Semoga kebahagiaan yang sama kembali kepadamu.');};
-function pickPhoto(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bubble('<img src="'+r.result+'" alt="Foto kiriman tamu">Foto kenangan dari tamu',true);reply('Wah, terima kasih fotonya. Nanti kami pajang di album kenangan.');};r.readAsDataURL(f);input.value='';}
+$('#emojiBtn').onclick=()=>{bubble('<span class="sticker"><svg class="ic fill"><use href="#i-heart"/></svg>Untuk Arka &amp; Nadia</span>',true).scrollIntoView({behavior:'smooth',block:'end'});reply('Terima kasih kiriman hatinya. Semoga kebahagiaan yang sama kembali kepadamu.');};
+function pickPhoto(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bubble('<img src="'+r.result+'" alt="Foto kiriman tamu">Foto kenangan dari tamu',true).scrollIntoView({behavior:'smooth',block:'end'});reply('Wah, terima kasih fotonya. Nanti kami pajang di album kenangan.');};r.readAsDataURL(f);input.value='';}
 $('#attachBtn').onclick=()=>$('#filePick').click();
 $('#cameraBtn').onclick=()=>$('#camPick').click();
 $('#filePick').onchange=e=>pickPhoto(e.target);
@@ -746,15 +760,41 @@ function markRsvp(v){$$('.rsvp button').forEach(b=>b.classList.toggle('sel',b.da
 markRsvp(savedRsvp);
 $$('.rsvp button').forEach(b=>b.onclick=()=>{localStorage.setItem('rsvp-arka-nadia',b.dataset.rsvp);markRsvp(b.dataset.rsvp);toast('RSVP tersimpan: '+b.dataset.rsvp);});
 
-/* Ucapan */
-let wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[{"n":"Rani & Dimas","t":"Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fii khair. Lancar sampai hari H ya."}]');
-function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+w.n.trim().charAt(0).toUpperCase().replace(/</g,'')+'</span><span><b>'+w.n.replace(/</g,'&lt;')+'</b><p>'+w.t.replace(/</g,'&lt;')+'</p></span></div>').join('');}
+/* Ucapan: tiap tamu jadi KARTU UCAPAN atas namanya di room mempelai */
+let wishes;
+try{wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'null');}catch(e){wishes=null;}
+if(!Array.isArray(wishes))wishes=[{n:'Rani & Dimas',t:"Barakallahu lakuma wa baraka alaikuma wa jama'a bainakuma fii khair. Lancar sampai hari H ya.",tm:'09.05'}];
+function wishCardHtml(w){
+  const initial=esc((w.n||'T').trim().charAt(0).toUpperCase()||'T');
+  return '<div class="wc-head"><span class="wc-ava">'+initial+'</span>'
+    +'<span class="wc-who"><span class="wc-label"><svg class="ic"><use href="#i-mail"/></svg>KARTU UCAPAN</span>'
+    +'<span class="wc-name">'+esc(w.n)+'</span></span>'
+    +'<span class="wc-heart"><svg class="ic fill"><use href="#i-heart"/></svg></span></div>'
+    +'<p class="wc-text">'+esc(w.t)+'</p>';
+}
+function renderWishCards(scroll){
+  $$('#chatFlow .wishcard').forEach(el=>el.remove());
+  let last=null;
+  [...wishes].reverse().forEach(w=>{last=bubble(wishCardHtml(w),true,w.tm||'09.05','wishcard');});
+  if(scroll&&last)last.scrollIntoView({behavior:'smooth',block:'end'});
+  return last;
+}
+function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+esc((w.n||'T').trim().charAt(0).toUpperCase())+'</span><span><b>'+esc(w.n)+'</b><p>'+esc(w.t)+'</p></span></div>').join('');}
 renderWishes();
-$('#wishSend').onclick=()=>{const n=$('#wishName').value.trim()||'Tamu Undangan',t=$('#wishText').value.trim();if(!t){toast('Tulis ucapannya dulu ya');return;}
-wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';closeWish();goPage('chat');openRoom();$('#rowPreview').textContent='Anda: '+t;$('#rowTime').textContent=now();
-bubble('<b>'+n.replace(/</g,'&lt;')+'</b><br>'+t.replace(/</g,'&lt;'),true);
-reply('Aamiin, terima kasih banyak ucapan dan doanya, '+n.replace(/</g,'&lt;')+'. Semoga kebaikan yang sama kembali kepadamu.');
-toast('Ucapan terkirim, terima kasih.');};
+renderWishCards(false);
+function addWish(n,t){
+  wishes.unshift({n,t,tm:now()});
+  localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));
+  renderWishes();
+  greeted=true;
+  goPage('chat');openRoom();
+  $('#rowPreview').textContent='Anda: '+t;$('#rowTime').textContent=now();
+  renderWishCards(true);
+  reply('Aamiin, terima kasih banyak ucapan dan doanya, '+esc(n)+'. Semoga kebaikan yang sama kembali kepadamu.');
+  toast('Ucapan terkirim, terima kasih.');
+}
+$('#wishSend').onclick=()=>{const n=$('#wishName').value.trim()||guest||'Tamu Undangan',t=$('#wishText').value.trim();if(!t){toast('Tulis ucapannya dulu ya');return;}
+$('#wishText').value='';closeWish();addWish(n,t);};
 
 /* Amplop digital */
 function drawQr(){const c=$('#qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,170,170);c.fillStyle='#1f2c34';let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
@@ -765,7 +805,7 @@ $('#giftOpen').onclick=openGift;
 $('#giftClose').onclick=()=>$('#giftModal').classList.remove('on');
 $('#giftModal').addEventListener('click',e=>{if(e.target.id==='giftModal')e.currentTarget.classList.remove('on');});
 $('#copyRek').onclick=()=>copyText('1234567890','Nomor rekening tersalin');
-$('#giftDone').onclick=()=>{$('#giftModal').classList.remove('on');goPage('chat');openRoom();bubble('Saya sudah mengirim amplop digital',true);reply('Jazakumullah khairan katsiran. Semoga Allah membalas kebaikanmu berlipat ganda.');};
+$('#giftDone').onclick=()=>{$('#giftModal').classList.remove('on');goPage('chat');openRoom();bubble('Saya sudah mengirim amplop digital',true).scrollIntoView({behavior:'smooth',block:'end'});reply('Jazakumullah khairan katsiran. Semoga Allah membalas kebaikanmu berlipat ganda.');};
 
 /* FAQ accordion */
 $$('.faq>button').forEach(b=>b.onclick=()=>{const f=b.parentElement,open=f.classList.contains('open');$$('.faq').forEach(x=>x.classList.remove('open'));if(!open)f.classList.add('open');});
