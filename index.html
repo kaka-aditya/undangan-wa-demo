@@ -41,6 +41,15 @@ header .who b{display:block;font-size:16.5px;font-weight:600;white-space:nowrap;
 header .who span{font-size:12.5px;color:var(--sub)}
 .hbtn{width:40px;height:40px;border-radius:50%;color:var(--ink);display:grid;place-items:center}
 .hbtn:active{background:var(--wa-soft)}
+header{display:none}header.on{display:flex}
+.pagehead{display:flex;align-items:center;gap:4px;margin:2px 2px 13px}
+.pagehead h1{flex:1;font-size:27px;font-weight:700;letter-spacing:-.3px}
+.pagehead .sub{display:block;font-size:13px;color:var(--sub);font-weight:400;letter-spacing:0;margin-top:2px}
+#appMenu{position:fixed;top:64px;right:max(14px,calc(50% - 226px));z-index:65;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(60,50,35,.18);padding:7px;display:none;min-width:190px}
+#appMenu.on{display:block}
+#appMenu button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:11px 12px;border-radius:11px;font-size:14.5px}
+#appMenu button:active{background:var(--wa-soft)}
+#appMenu svg{width:19px;height:19px;color:var(--sage)}
 /* PAGES */
 main{flex:1;padding:16px 14px 96px}
 .page{display:none}.page.on{display:block;animation:in .25s ease}
@@ -309,6 +318,7 @@ body.dark nav button.on .nic{color:#7fd8bd}
 <symbol id="i-newmsg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M12 8v7M8.5 11.5h7"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v3H4Z"/><path d="M5.5 8.5V18a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 18V8.5M10 12.5h4"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 5.5h.01M12 12h.01M12 18.5h.01" stroke-width="3"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3 2"/></symbol>
 </defs></svg>
 
@@ -324,9 +334,9 @@ body.dark nav button.on .nic{color:#7fd8bd}
   <small>Contoh undangan digital bergaya WhatsApp</small>
 </div></div>
 
-<header>
-  <div class="ava">A&amp;N</div>
-  <div class="who"><b>Arka &amp; Nadia</b><span id="presence">online</span></div>
+<header id="appHeader">
+  <div class="ava" id="headAva">A&amp;N</div>
+  <div class="who"><b id="headName">Arka &amp; Nadia</b><span id="presence">online</span></div>
   <button class="hbtn" id="themeBtn" title="Mode gelap/terang" aria-label="Mode gelap atau terang"><svg class="ic"><use href="#i-moon"/></svg></button>
   <button class="hbtn" id="musicBtn" title="Musik" aria-label="Putar atau jeda musik"><svg class="ic"><use href="#i-music"/></svg></button>
   <button class="hbtn" id="shareBtn" title="Bagikan" aria-label="Bagikan undangan"><svg class="ic"><use href="#i-share"/></svg></button>
@@ -336,7 +346,11 @@ body.dark nav button.on .nic{color:#7fd8bd}
 <!-- CHAT -->
 <section class="page on" id="page-chat">
 <div class="chatlist" id="chatList">
-  <h1>Chat</h1>
+  <div class="pagehead"><h1>Chat</h1>
+    <button class="hbtn" data-headact="camera" aria-label="Kamera"><svg class="ic"><use href="#i-camera"/></svg></button>
+    <button class="hbtn" data-headact="search" aria-label="Cari"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="hbtn" data-menu aria-label="Menu"><svg class="ic"><use href="#i-dots"/></svg></button>
+  </div>
   <div class="searchbox"><svg class="ic"><use href="#i-search"/></svg><input id="chatSearch" type="text" placeholder="Cari chat undangan" autocomplete="off"></div>
   <div class="archived"><span class="aic"><svg class="ic"><use href="#i-archive"/></svg></span>Diarsipkan</div>
   <button class="crow" data-row="room">
@@ -377,18 +391,31 @@ body.dark nav button.on .nic{color:#7fd8bd}
     <button class="chip" data-act="story"><svg class="ic"><use href="#i-heart"/></svg>Kisah Kami</button>
   </div>
 </div>
+<div id="guestRoom" hidden>
+  <div class="roomtop"><button class="backbtn" id="guestBack"><svg class="ic"><use href="#i-left"/></svg>Chat</button><span>Ucapan dari tamu</span></div>
+  <span class="day">UCAPAN TAMU</span>
+  <div id="guestFlow"></div>
+</div>
 </section>
 
 <!-- PEMBARUAN / MOMEN -->
 <section class="page" id="page-momen">
-  <span class="day">PEMBARUAN</span>
+  <div class="pagehead"><h1>Pembaruan</h1>
+    <button class="hbtn" data-headact="status" aria-label="Lihat momen"><svg class="ic"><use href="#i-camera"/></svg></button>
+    <button class="hbtn" data-headact="momentsearch" aria-label="Cari momen"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="hbtn" data-menu aria-label="Menu"><svg class="ic"><use href="#i-dots"/></svg></button>
+  </div>
   <div class="statusrow" id="statusRow"></div>
   <div class="tl" id="timeline"></div>
 </section>
 
 <!-- KOMUNITAS / VIDEO -->
 <section class="page" id="page-galeri">
-  <span class="day">VIDEO KAMI</span>
+  <div class="pagehead"><h1>Komunitas<span class="sub">Video kami</span></h1>
+    <button class="hbtn" data-headact="playvideo" aria-label="Putar video"><svg class="ic"><use href="#i-video"/></svg></button>
+    <button class="hbtn" data-headact="videolist" aria-label="Daftar video"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="hbtn" data-menu aria-label="Menu"><svg class="ic"><use href="#i-dots"/></svg></button>
+  </div>
   <div class="vwrap">
     <div class="vstage">
       <video id="vid" playsinline preload="metadata" poster="https://assets.mixkit.co/videos/5205/5205-thumb-360-0.jpg"></video>
@@ -410,7 +437,11 @@ body.dark nav button.on .nic{color:#7fd8bd}
 
 <!-- PANGGILAN / INFO -->
 <section class="page" id="page-info">
-  <span class="day">INFO ACARA</span>
+  <div class="pagehead"><h1>Panggilan<span class="sub">Info acara &amp; konfirmasi</span></h1>
+    <button class="hbtn" data-headact="call" aria-label="Hubungi mempelai"><svg class="ic"><use href="#i-call"/></svg></button>
+    <button class="hbtn" data-headact="faq" aria-label="Tanya jawab"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="hbtn" data-menu aria-label="Menu"><svg class="ic"><use href="#i-dots"/></svg></button>
+  </div>
   <div class="card" id="cardAkad">
     <h2><span class="hic"><svg class="ic"><use href="#i-heart"/></svg></span>Akad Nikah<span class="tag">08.00 WIB</span></h2>
     <p><b>Minggu, 20 Juni 2027</b></p>
@@ -531,6 +562,11 @@ body.dark nav button.on .nic{color:#7fd8bd}
   <div class="sv-cap"><span class="yr" id="svYear"></span><h3 id="svTitle"></h3><p id="svText"></p></div>
 </div></div>
 
+<div id="appMenu">
+  <button id="menuTheme"><svg class="ic"><use href="#i-moon"/></svg>Mode gelap / terang</button>
+  <button id="menuMusic"><svg class="ic"><use href="#i-music"/></svg>Musik</button>
+  <button id="menuShare"><svg class="ic"><use href="#i-share"/></svg>Bagikan undangan</button>
+</div>
 <div id="toast"></div>
 </div>
 
@@ -551,33 +587,57 @@ const notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
 function playNote(){if(!musicOn)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[noteI++%notes.length];g.gain.setValueAtTime(.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.4);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.5);}
 function startMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,1500);}
 function stopMusic(){musicOn=false;clearInterval(musicTimer);}
-$('#musicBtn').onclick=()=>{musicOn?stopMusic():startMusic();toast(musicOn?'Musik diputar':'Musik dijeda');};
 
 $('#openBtn').onclick=()=>{$('#cover').style.display='none';startMusic();};
-$('#themeBtn').onclick=e=>{const dark=document.body.classList.toggle('dark');e.currentTarget.innerHTML='<svg class="ic"><use href="#i-'+(dark?'sun':'moon')+'"/></svg>';toast(dark?'Mode gelap aktif':'Mode terang aktif');};
-$('#shareBtn').onclick=async()=>{const data={title:'Undangan Arka & Nadia',text:'Undangan pernikahan Arka & Nadia, Minggu 20 Juni 2027',url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{await navigator.clipboard.writeText(location.href);toast('Link undangan tersalin, siap dibagikan');}};
+async function doShare(){const data={title:'Undangan Arka & Nadia',text:'Undangan pernikahan Arka & Nadia, Minggu 20 Juni 2027',url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{await navigator.clipboard.writeText(location.href);toast('Link undangan tersalin, siap dibagikan');}}
+
+$('#shareBtn').onclick=doShare;
+function toggleTheme(){const dark=document.body.classList.toggle('dark');$('#themeBtn').innerHTML='<svg class="ic"><use href="#i-'+(dark?'sun':'moon')+'"/></svg>';toast(dark?'Mode gelap aktif':'Mode terang aktif');}
+$('#themeBtn').onclick=toggleTheme;
+function toggleMusic(){musicOn?stopMusic():startMusic();toast(musicOn?'Musik diputar':'Musik dijeda');}
+$('#musicBtn').onclick=toggleMusic;
+$$('[data-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();$('#appMenu').classList.toggle('on');});
+document.addEventListener('click',e=>{if(!e.target.closest('#appMenu'))$('#appMenu').classList.remove('on');});
+$('#menuTheme').onclick=()=>{$('#appMenu').classList.remove('on');toggleTheme();};
+$('#menuMusic').onclick=()=>{$('#appMenu').classList.remove('on');toggleMusic();};
+$('#menuShare').onclick=()=>{$('#appMenu').classList.remove('on');doShare();};
+$$('[data-headact]').forEach(b=>b.onclick=()=>{
+  const a=b.dataset.headact;
+  if(a==='camera')$('#camPick').click();
+  if(a==='search')$('#chatSearch').focus();
+  if(a==='status')openStatus(0);
+  if(a==='momentsearch')$('#timeline').scrollIntoView({behavior:'smooth'});
+  if(a==='playvideo')toggleVid();
+  if(a==='videolist')$('#vidList').scrollIntoView({behavior:'smooth'});
+  if(a==='call')toast('Hubungi mempelai lewat chat undangan ya');
+  if(a==='faq')$('#faqCard').scrollIntoView({behavior:'smooth'});
+});
 
 /* Daftar chat <-> room mempelai */
-let roomOpen=false,greeted=false;
+let roomOpen=false,greeted=false,guestRoomKey=null;
+function setHeader(name,ava,presence){$('#headName').textContent=name;$('#headAva').textContent=ava;$('#presence').textContent=presence;}
+function syncHeader(){const on=roomOpen||!!guestRoomKey;$('#appHeader').classList.toggle('on',on&&$('#page-chat').classList.contains('on'));$('#inputbar').classList.toggle('on',roomOpen&&$('#page-chat').classList.contains('on'));$('#fabNew').classList.toggle('on',!roomOpen&&!guestRoomKey&&$('#page-chat').classList.contains('on'));$('#appMenu').classList.remove('on');}
 function openRoom(){
-  roomOpen=true;
-  $('#chatList').hidden=true;$('#chatRoom').hidden=false;
-  $('#inputbar').classList.add('on');$('#fabNew').classList.remove('on');
+  roomOpen=true;guestRoomKey=null;
+  setHeader('Arka & Nadia','A&N','online');
+  $('#chatList').hidden=true;$('#chatRoom').hidden=false;$('#guestRoom').hidden=true;
+  syncHeader();
   const bd=$('#rowBadge');if(bd)bd.remove();
   $('#rowTime').classList.remove('unread');
   window.scrollTo({top:0,behavior:'smooth'});
   if(!greeted){greeted=true;setTimeout(()=>reply('Halo'+(guest?' <b>'+guest.replace(/</g,'&lt;')+'</b>':'')+', terima kasih sudah membuka undangan kami. Detail acaranya ada di atas, silakan pilih menu atau ketik pesan langsung di sini.'),500);}
 }
 function closeRoom(){
-  roomOpen=false;
-  $('#chatRoom').hidden=true;$('#chatList').hidden=false;
-  $('#inputbar').classList.remove('on');$('#fabNew').classList.add('on');
+  roomOpen=false;guestRoomKey=null;
+  $('#chatRoom').hidden=true;$('#guestRoom').hidden=true;$('#chatList').hidden=false;
+  syncHeader();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 let wishFromRoom=false;
 function openWish(fromRoom){wishFromRoom=!!fromRoom;$('#wishModal').classList.add('on');setTimeout(()=>$('#wishText').focus(),120);}
 function closeWish(){$('#wishModal').classList.remove('on');}
 $('#roomBack').onclick=closeRoom;
+$('#guestBack').onclick=closeRoom;
 $('#fabNew').onclick=()=>openWish(false);
 $('#wishClose').onclick=closeWish;
 $('#wishModal').addEventListener('click',e=>{if(e.target.id==='wishModal')closeWish();});
@@ -588,7 +648,7 @@ $('#chatSearch').addEventListener('input',e=>{
 });
 
 /* Navigasi tab WA baru */
-function goPage(name){if(name!=='galeri'&&window.__vid&&!window.__vid.paused)window.__vid.pause();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));$('#inputbar').classList.toggle('on',name==='chat'&&roomOpen);$('#fabNew').classList.toggle('on',name==='chat'&&!roomOpen);window.scrollTo({top:0,behavior:'smooth'});}
+function goPage(name){if(name!=='galeri'&&window.__vid&&!window.__vid.paused)window.__vid.pause();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));syncHeader();window.scrollTo({top:0,behavior:'smooth'});}
 $$('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 
 /* Chip aksi cepat — tiap chip fungsi berbeda */
@@ -750,13 +810,7 @@ function wishCardHtml(w){
     +'<span class="wc-heart"><svg class="ic fill"><use href="#i-heart"/></svg></span></div>'
     +'<p class="wc-text">'+esc(w.t)+'</p>';
 }
-function renderWishCards(scroll){
-  $$('#chatFlow .wishcard').forEach(el=>el.remove());
-  let last=null;
-  [...wishes].reverse().forEach(w=>{last=bubble(wishCardHtml(w),true,w.tm||'09.05','wishcard');last.dataset.wishName=normName(w.n);});
-  if(scroll&&last)last.scrollIntoView({behavior:'smooth',block:'end'});
-  return last;
-}
+function renderWishCards(){/* kartu ucapan tidak tampil di room mempelai; cukup baris chat tamu di luar */}
 function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+esc((w.n||'T').trim().charAt(0).toUpperCase())+'</span><span><b>'+esc(w.n)+'</b><p>'+esc(w.t)+'</p></span></div>').join('');}
 function normName(n){return String(n||'').trim().toLowerCase().replace(/\s+/g,' ');}
 function isSeedWish(w){return w.n==='Rani & Dimas'&&w.tm==='09.05';}
@@ -782,10 +836,17 @@ function renderGuestRows(highlightName){
   if(highlightName)setTimeout(()=>$$('#guestRows .newrow').forEach(r=>r.classList.remove('newrow')),2600);
 }
 function openGuestCard(key){
-  goPage('chat');openRoom();
-  const cards=$$('#chatFlow .wishcard').filter(el=>el.dataset.wishName===key);
-  const card=cards[cards.length-1];
-  if(card){setTimeout(()=>{card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),2200);},350);}
+  goPage('chat');
+  const mine=wishes.filter(w=>normName(w.n)===key&&!isSeedWish(w));
+  if(!mine.length)return;
+  roomOpen=false;guestRoomKey=key;
+  const name=mine[0].n.trim();
+  setHeader(name,(name.charAt(0)||'T').toUpperCase(),'ucapan tamu');
+  $('#chatList').hidden=true;$('#chatRoom').hidden=true;$('#guestRoom').hidden=false;
+  $('#guestFlow').innerHTML=[...mine].reverse().map(w=>'<div class="bub me wishcard">'+wishCardHtml(w)+'<span class="t">'+esc(w.tm||'')+tick+'</span></div>').join('')
+    +'<div class="bub">Aamiin, terima kasih banyak ucapan dan doanya, '+esc(name)+'. Semoga kebaikan yang sama kembali kepadamu.<span class="t">'+esc(mine[0].tm||'')+'</span></div>';
+  syncHeader();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 renderWishes();
 renderWishCards(false);
@@ -798,16 +859,16 @@ function addWish(n,t,fromFab){
   renderGuestRows(n);
   if(fromFab){
     goPage('chat');
-    roomOpen=false;
-    $('#chatRoom').hidden=true;$('#chatList').hidden=false;
-    $('#inputbar').classList.remove('on');$('#fabNew').classList.add('on');
+    roomOpen=false;guestRoomKey=null;
+    $('#chatRoom').hidden=true;$('#guestRoom').hidden=true;$('#chatList').hidden=false;
+    syncHeader();
     window.scrollTo({top:0,behavior:'smooth'});
     toast('Pesan terkirim. Chat '+n+' muncul di daftar.');
     return;
   }
   greeted=true;
   goPage('chat');openRoom();
-  renderWishCards(true);
+  bubble(esc(t),true).scrollIntoView({behavior:'smooth',block:'end'});
   reply('Aamiin, terima kasih banyak ucapan dan doanya, '+esc(n)+'. Semoga kebaikan yang sama kembali kepadamu.');
   toast('Ucapan terkirim, terima kasih.');
 }
@@ -831,5 +892,5 @@ $$('.faq>button').forEach(b=>b.onclick=()=>{const f=b.parentElement,open=f.class
 /* Ke atas + presence */
 addEventListener('scroll',()=>{$('#topBtn').style.display=scrollY>500?'grid':'none';});
 $('#topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-setInterval(()=>{$('#presence').textContent=Math.random()>.5?'online':'terakhir dilihat baru saja';},20000);
+setInterval(()=>{if(roomOpen)$('#presence').textContent=Math.random()>.5?'online':'terakhir dilihat baru saja';},20000);
 </script></body></html>
