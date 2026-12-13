@@ -5,131 +5,206 @@
 <meta name="description" content="Undangan pernikahan digital contoh bergaya WhatsApp — Arka & Nadia, Minggu 20 Juni 2027.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--green:#008069;--green2:#25d366;--dark:#111b21;--sub:#667781;--bg:#ece5dd;--card:#fff;--me:#d9fdd3;--line:#e9edef;--accent:#00a884}
-body.dark{--bg:#0b141a;--card:#1f2c34;--dark:#e9edef;--sub:#8696a0;--me:#005c4b;--line:#222d34}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:#d1d7db;color:var(--dark)}
-body.dark{background:#060d11}
-.phone{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+:root{
+--wa:#00a884;--wa-deep:#008069;--wa-soft:#e7f3ee;--me:#dcf2e3;
+--ink:#1f2c34;--sub:#667781;--bg:#f4f0e9;--card:#fffdfa;--line:#e8e2d8;
+--sage:#7d9b8a;--rose:#b98a8a;--cream:#faf7f1;--pill:#dcefdf;
+--shadow:0 1px 2px rgba(60,50,35,.07),0 4px 14px rgba(60,50,35,.05)}
+body.dark{--ink:#e9edef;--sub:#9db0ab;--bg:#0e1a17;--card:#1c2b27;--line:#2a3b35;--me:#17493c;--wa-soft:#17352d;--cream:#12211d;--pill:#1e4638;--shadow:0 1px 2px rgba(0,0,0,.3)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;background:#e9e4da;color:var(--ink)}
+body.dark{background:#08120f}
+.phone{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 40px rgba(60,50,35,.18);display:flex;flex-direction:column}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 img{display:block;max-width:100%}
-/* COVER */
-#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:#f0f2f5}
-#cover .inner{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 28px 32px;background:linear-gradient(180deg,#fff 0%,#e7f6ef 100%)}
-#cover .logo{width:88px;height:88px;border-radius:50%;background:var(--green2);display:grid;place-items:center;color:#fff;font-size:40px;box-shadow:0 8px 24px rgba(37,211,102,.45)}
-#cover h1{font-size:27px;font-weight:600;margin:22px 0 6px;color:#111b21}
-#cover .names{font-family:Georgia,serif;font-size:34px;color:var(--green);margin:8px 0 4px}
-#cover .date{color:#667781;font-size:15px}
-#cover .guest{margin-top:auto;color:#667781;font-size:14px;line-height:1.6}
-#cover .guest b{display:block;color:#111b21;font-size:19px}
-#openBtn{margin-top:18px;width:100%;background:var(--green);color:#fff;font-size:16px;font-weight:600;padding:15px;border-radius:28px}
-#openBtn:active{background:#006a58}
-#cover small{margin-top:14px;color:#8696a0}
-/* HEADER */
-header{background:var(--green);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
-header .ava{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:700;font-family:Georgia,serif;flex:0 0 auto}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+svg.ic.fill{fill:currentColor;stroke:none}
+svg.ic.sm{width:17px;height:17px;vertical-align:-3px}
+/* COVER — ala layar sambutan WA baru */
+#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:var(--cream)}
+#cover .inner{width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 30px 34px;background:linear-gradient(180deg,var(--cream),var(--wa-soft))}
+#cover .logo{width:92px;height:92px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;box-shadow:0 10px 26px rgba(0,168,132,.28)}
+#cover .logo svg{width:48px;height:48px}
+#cover h1{font-size:25px;font-weight:600;margin:24px 0 4px;letter-spacing:-.2px}
+#cover .names{font-family:Georgia,"Times New Roman",serif;font-size:35px;color:var(--wa-deep);margin:10px 0 4px}
+body.dark #cover .names{color:#7fd8bd}
+#cover .date{color:var(--sub);font-size:15px}
+#cover .guest{margin-top:auto;color:var(--sub);font-size:14px;line-height:1.65}
+#cover .guest b{display:block;color:var(--ink);font-size:19px;font-weight:600}
+#openBtn{margin-top:18px;width:100%;background:var(--wa);color:#fff;font-size:16px;font-weight:600;padding:15px;border-radius:28px;box-shadow:0 6px 16px rgba(0,168,132,.25)}
+#openBtn:active{background:var(--wa-deep)}
+#cover small{margin-top:14px;color:var(--sub);font-size:12.5px}
+/* HEADER — WA baru: putih bersih */
+header{background:var(--card);color:var(--ink);padding:9px 10px 9px 14px;display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+header .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--wa));color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;flex:0 0 auto}
 header .who{flex:1;min-width:0}
-header .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .who span{font-size:12.5px;opacity:.85}
-.hbtn{width:40px;height:40px;border-radius:50%;color:#fff;font-size:19px;display:grid;place-items:center}
-.hbtn:active{background:rgba(255,255,255,.18)}
+header .who b{display:block;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .who span{font-size:12.5px;color:var(--sub)}
+.hbtn{width:40px;height:40px;border-radius:50%;color:var(--ink);display:grid;place-items:center}
+.hbtn:active{background:var(--wa-soft)}
 /* PAGES */
-main{flex:1;padding:14px 12px 92px;background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px);background-size:18px 18px}
-body.dark main{background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px)}
+main{flex:1;padding:16px 14px 96px}
 .page{display:none}.page.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.day{display:table;margin:2px auto 12px;background:var(--card);color:var(--sub);font-size:12px;padding:5px 12px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.bub{background:var(--card);border-radius:10px;border-top-left-radius:2px;padding:10px 12px 8px;max-width:86%;margin:0 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.13);font-size:15px;line-height:1.55}
-.bub.me{background:var(--me);margin-left:auto;border-radius:10px;border-top-right-radius:2px}
-.bub .t{display:block;text-align:right;font-size:11px;color:var(--sub);margin-top:3px}
-.bub .tick{color:#53bdeb}
-.bub img{border-radius:8px;margin-bottom:8px}
-.bub h3{font-family:Georgia,serif;color:var(--green);font-size:21px;margin-bottom:4px}
-body.dark .bub h3{color:#25d366}
-.count{display:flex;gap:8px;margin-top:10px}
-.count div{flex:1;background:var(--green);color:#fff;border-radius:10px;text-align:center;padding:9px 2px}
-.count b{display:block;font-size:21px}.count span{font-size:11px;opacity:.85}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.chip{background:var(--card);color:var(--green);border:1.5px solid var(--green2);padding:9px 14px;border-radius:22px;font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-body.dark .chip{color:#25d366}
-.chip:active{background:var(--me)}
-/* CARDS */
-.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.13)}
-.card h2{font-size:17px;margin-bottom:4px}
-.card h2 .tag{font-size:11px;background:var(--me);color:var(--green);padding:3px 9px;border-radius:12px;vertical-align:2px;margin-left:6px}
-body.dark .card h2 .tag{color:#d9fdd3}
-.card p{font-size:14.5px;line-height:1.6;color:var(--dark)}
+.day{display:table;margin:2px auto 14px;background:var(--card);color:var(--sub);font-size:11.5px;font-weight:600;letter-spacing:.6px;padding:5px 13px;border-radius:9px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:12px;border-top-left-radius:3px;padding:11px 13px 8px;max-width:87%;margin:0 0 9px;box-shadow:var(--shadow);font-size:15px;line-height:1.58}
+.bub.me{background:var(--me);border-color:transparent;margin-left:auto;border-radius:12px;border-top-right-radius:3px}
+.bub .t{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:11px;color:var(--sub);margin-top:4px}
+.bub .tick{color:#53bdeb;display:inline-flex}
+.bub .tick svg{width:16px;height:16px}
+.bub img{border-radius:9px;margin-bottom:9px}
+.bub h3{font-family:Georgia,serif;color:var(--wa-deep);font-size:22px;font-weight:600;margin-bottom:5px}
+body.dark .bub h3{color:#7fd8bd}
+.bub .meta{display:flex;gap:8px;align-items:flex-start;margin-top:7px}
+.bub .meta svg{color:var(--sage);margin-top:2px}
+.count{display:flex;gap:8px;margin-top:11px}
+.count div{flex:1;background:var(--wa-soft);border:1px solid var(--line);border-radius:11px;text-align:center;padding:9px 2px}
+.count b{display:block;font-size:20px;color:var(--wa-deep);font-weight:700}
+body.dark .count b{color:#7fd8bd}
+.count span{font-size:11px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);color:var(--wa-deep);border:1px solid var(--line);padding:9px 14px;border-radius:22px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow)}
+body.dark .chip{color:#7fd8bd}
+.chip svg{width:17px;height:17px;color:var(--sage)}
+.chip:active{background:var(--wa-soft)}
+/* CARDS — lembut ala calaraya */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:13px;box-shadow:var(--shadow)}
+.card h2{font-size:16.5px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;gap:9px}
+.card h2 .hic{width:34px;height:34px;border-radius:50%;background:var(--wa-soft);color:var(--wa-deep);display:grid;place-items:center;flex:0 0 auto}
+body.dark .card h2 .hic{color:#7fd8bd}
+.card h2 .hic svg{width:18px;height:18px}
+.card h2 .tag{margin-left:auto;font-size:11.5px;font-weight:600;background:var(--wa-soft);color:var(--wa-deep);padding:4px 10px;border-radius:12px;white-space:nowrap}
+body.dark .card h2 .tag{color:#7fd8bd}
+.card p{font-size:14.5px;line-height:1.62}
 .card .muted{color:var(--sub);font-size:13.5px}
-.btnrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btn{flex:1;min-width:120px;background:var(--green);color:#fff;font-weight:600;font-size:14px;padding:11px 10px;border-radius:22px;text-align:center;text-decoration:none}
-.btn.alt{background:var(--card);color:var(--green);border:1.5px solid var(--green2)}
-body.dark .btn.alt{color:#25d366}
+.btnrow{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.btn{flex:1;min-width:128px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--wa);color:#fff;font-weight:600;font-size:13.5px;padding:11px 10px;border-radius:22px;text-align:center;text-decoration:none}
+.btn svg{width:16px;height:16px}
+.btn.alt{background:var(--card);color:var(--wa-deep);border:1px solid var(--line)}
+body.dark .btn.alt{color:#7fd8bd}
 .btn:active{opacity:.85}
-/* TIMELINE */
-.tl{position:relative;margin-left:10px;padding-left:26px;border-left:2px solid var(--green2)}
-.tl .ev{position:relative;margin-bottom:14px}
-.tl .ev::before{content:"";position:absolute;left:-35px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--green2);border:3px solid var(--bg)}
-.tl .ev button{width:100%;text-align:left;background:var(--card);border-radius:12px;padding:13px 14px;box-shadow:0 1px 3px rgba(0,0,0,.13)}
-.tl .yr{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.4px}
-body.dark .tl .yr{color:#25d366}
-.tl b{display:block;font-size:15.5px;margin:2px 0}
-.tl .detail{display:none;font-size:14px;line-height:1.6;color:var(--sub);margin-top:6px}
+/* STATUS / MOMEN ala Pembaruan WA */
+.statusrow{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.statusrow::-webkit-scrollbar{display:none}
+.statusrow button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--sub);flex:0 0 auto}
+.statusrow .ring{width:62px;height:62px;border-radius:50%;padding:3px;border:2.5px solid var(--wa);display:grid;place-items:center}
+.statusrow .ring span{width:100%;height:100%;border-radius:50%;background:var(--wa-soft);color:var(--wa-deep);display:grid;place-items:center;font-weight:700;font-size:15px}
+body.dark .statusrow .ring span{color:#7fd8bd}
+.tl{position:relative;margin-left:9px;padding-left:25px;border-left:2px solid var(--line)}
+.tl .ev{position:relative;margin-bottom:13px}
+.tl .ev::before{content:"";position:absolute;left:-34px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--wa);border:3px solid var(--bg)}
+.tl .ev button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow)}
+.tl .yr{font-size:11.5px;color:var(--sage);font-weight:700;letter-spacing:.7px}
+.tl b{display:block;font-size:15.5px;font-weight:600;margin:2px 0}
+.tl .detail{display:none;font-size:14px;line-height:1.62;color:var(--sub);margin-top:6px}
 .tl .ev.open .detail{display:block}
-.tl .more{font-size:12.5px;color:var(--green);font-weight:600}
-/* GALLERY */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.grid button{border-radius:10px;overflow:hidden;padding:0}
-.grid img{width:100%;height:170px;object-fit:cover}
-.grid button:first-child{grid-column:1/-1}.grid button:first-child img{height:230px}
+.tl .more{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:var(--wa-deep);font-weight:600;margin-top:5px}
+body.dark .tl .more{color:#7fd8bd}
+.tl .more svg{width:14px;height:14px;transition:.2s}
+.tl .ev.open .more svg{transform:rotate(180deg)}
+/* GALERI */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid button{border-radius:14px;overflow:hidden;padding:0;border:1px solid var(--line)}
+.grid img{width:100%;height:168px;object-fit:cover}
+.grid button:first-child{grid-column:1/-1}.grid button:first-child img{height:228px}
 /* FORM */
-label{display:block;font-size:13px;color:var(--sub);margin:10px 0 5px}
-input[type=text],textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--dark);outline:none}
-input:focus,textarea:focus{border-color:var(--green2)}
-.rsvp{display:flex;gap:8px;margin-top:12px}
-.rsvp button{flex:1;padding:12px 4px;border-radius:22px;font-weight:600;font-size:14px;background:var(--card);border:1.5px solid var(--green2);color:var(--green)}
-body.dark .rsvp button{color:#25d366}
-.rsvp button.sel{background:var(--green);color:#fff;border-color:var(--green)}
-.wish{border-top:1px solid var(--line);padding:10px 0}
-.wish b{font-size:14.5px}.wish p{font-size:14px;color:var(--sub)}
-.faq button{width:100%;text-align:left;padding:13px 2px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
-.faq .ans{display:none;font-size:14px;line-height:1.6;color:var(--sub);padding:0 2px 13px}
+label{display:block;font-size:13px;color:var(--sub);margin:11px 0 5px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--cream);color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--wa)}
+.rsvp{display:flex;gap:8px;margin-top:13px}
+.rsvp button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;border-radius:22px;font-weight:600;font-size:13.5px;background:var(--card);border:1px solid var(--line);color:var(--wa-deep)}
+body.dark .rsvp button{color:#7fd8bd}
+.rsvp button svg{width:16px;height:16px}
+.rsvp button.sel{background:var(--wa);color:#fff;border-color:var(--wa)}
+.wish{border-top:1px solid var(--line);padding:11px 0;display:flex;gap:11px}
+.wish .wava{width:38px;height:38px;border-radius:50%;background:var(--wa-soft);color:var(--wa-deep);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto}
+body.dark .wish .wava{color:#7fd8bd}
+.wish b{font-size:14.5px;font-weight:600}.wish p{font-size:14px;color:var(--sub);line-height:1.55}
+.faq{border-top:1px solid var(--line)}
+.faq:first-of-type{border-top:0}
+.faq button{width:100%;text-align:left;padding:13px 2px;font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq button svg{width:17px;height:17px;color:var(--sub);transition:.2s}
+.faq.open button svg{transform:rotate(180deg)}
+.faq .ans{display:none;font-size:14px;line-height:1.62;color:var(--sub);padding:0 2px 13px}
 .faq.open .ans{display:block}
-/* INPUT BAR + NAV */
-#inputbar{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:none;gap:8px;padding:8px 10px;z-index:19}
+/* INPUT BAR + NAV WA BARU */
+#inputbar{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:none;gap:8px;padding:8px 10px;z-index:19;align-items:flex-end}
 #inputbar.on{display:flex}
-#inputbar .box{flex:1;display:flex;align-items:center;background:var(--card);border-radius:26px;padding:0 6px 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-#msg{flex:1;border:0;outline:none;font:inherit;font-size:15px;padding:12px 4px;background:none;color:var(--dark)}
-.ibtn{width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--sub);display:grid;place-items:center;flex:0 0 auto}
-#sendBtn{width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;font-size:20px;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;padding:8px 0 7px;font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button .ic{font-size:21px;line-height:1}
-nav button.on{color:var(--green);font-weight:700}
-body.dark nav button.on{color:#25d366}
+#inputbar .box{flex:1;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:27px;padding:0 5px 0 7px;box-shadow:var(--shadow)}
+#msg{flex:1;border:0;outline:none;font:inherit;font-size:15px;padding:12px 5px;background:none;color:var(--ink);min-width:0}
+.ibtn{width:40px;height:40px;border-radius:50%;color:var(--sub);display:grid;place-items:center;flex:0 0 auto}
+.ibtn:active{background:var(--wa-soft)}
+#sendBtn{width:48px;height:48px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 3px 9px rgba(0,168,132,.32)}
+#sendBtn svg{width:22px;height:22px;margin-left:2px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:20;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+nav button{flex:1;padding:3px 0 2px;font-size:11.5px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .nic{width:56px;height:30px;border-radius:16px;display:grid;place-items:center;transition:.18s}
+nav button .nic svg{width:23px;height:23px}
+nav button.on{color:var(--ink);font-weight:600}
+nav button.on .nic{background:var(--pill);color:var(--wa-deep)}
+body.dark nav button.on .nic{color:#7fd8bd}
 /* MODAL / LIGHTBOX / TOAST */
-.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(31,44,52,.5);display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
-.sheet{background:var(--card);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px 20px 28px;text-align:center;animation:in .25s ease}
-.sheet h2{font-size:18px;margin-bottom:6px}
-.sheet p{font-size:14px;color:var(--sub);line-height:1.6}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 20px 28px;text-align:center;animation:in .25s ease}
+.sheet .grab{width:38px;height:4px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+.sheet h2{font-size:17.5px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:8px}
+.sheet h2 svg{color:var(--sage)}
+.sheet p{font-size:14px;color:var(--sub);line-height:1.62}
 .sheet .num{font-size:22px;font-weight:700;letter-spacing:1px;margin:14px 0 2px}
-#qr{margin:14px auto;width:170px;height:170px;border-radius:12px;border:1px solid var(--line)}
-#lightbox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#qr{margin:14px auto;width:170px;height:170px;border-radius:14px;border:1px solid var(--line)}
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(10,16,14,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 #lightbox.on{display:flex}
-#lightbox img{max-width:94%;max-height:76dvh;border-radius:10px}
+#lightbox img{max-width:94%;max-height:76dvh;border-radius:12px}
 #lightbox .row{display:flex;gap:10px;align-items:center;color:#fff}
-#lightbox button{background:rgba(255,255,255,.15);color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px}
-#toast{position:fixed;bottom:140px;left:50%;transform:translateX(-50%) translateY(16px);background:#111b21;color:#fff;font-size:14px;padding:11px 18px;border-radius:24px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+#lightbox button{background:rgba(255,255,255,.14);color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+#toast{position:fixed;bottom:142px;left:50%;transform:translateX(-50%) translateY(16px);background:#1f2c34;color:#fff;font-size:14px;padding:11px 18px;border-radius:24px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translateX(-50%)}
-#topBtn{position:fixed;bottom:150px;right:max(14px,calc(50% - 226px));width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:19px;z-index:18;display:none}
+#topBtn{position:fixed;bottom:152px;right:max(14px,calc(50% - 226px));width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--wa-deep);z-index:18;display:none;place-items:center}
 .typing{display:none}.typing.on{display:block}
 .typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sub);margin-right:3px;animation:bl 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+.sticker{font-size:15px;display:flex;align-items:center;gap:8px}
+.sticker svg{width:30px;height:30px;color:var(--rose)}
 </style></head><body>
+
+<!-- Ikon outline gaya WhatsApp -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+<symbol id="i-updates" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" stroke-dasharray="4.5 3.4"/></symbol>
+<symbol id="i-community" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.4 4"/></symbol>
+<symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 3.8h3l1.7 4.4-2.2 1.7a13.5 13.5 0 0 0 6.4 6.4l1.7-2.2 4.4 1.7v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.2 6a2 2 0 0 1 2-2.2Z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2.8" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.3 10.8 5.9-3.6v9.6l-5.9-3.6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h1.7l1.6-2.4h6.4L16.8 7h1.7A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5Z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="i-emoji" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M8.3 14.3a5 5 0 0 0 7.4 0"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-attach" viewBox="0 0 24 24"><path d="m20.5 12.6-8.6 8.6a5.2 5.2 0 0 1-7.4-7.4l8.9-8.9a3.5 3.5 0 0 1 5 5l-8.8 8.8a1.75 1.75 0 0 1-2.5-2.5l8-8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.8 3.2 10.6 13.4M20.8 3.2 14.2 20.8l-3.6-7.4L3.2 9.8Z"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m2.5 13.5 4 4L15 9M11 17.5l1.2 1.2L20.5 10"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9.5 18.5V6l10-2v11.5"/><circle cx="6.8" cy="18.5" r="2.7"/><circle cx="16.8" cy="15.5" r="2.7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.8"/><circle cx="17.5" cy="5.5" r="2.8"/><circle cx="17.5" cy="18.5" r="2.8"/><path d="m8.5 10.8 6.5-3.9M8.5 13.2l6.5 3.9"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.8-5.6-6.8-10.6a6.8 6.8 0 0 1 13.6 0C18.8 15.4 12 21 12 21Z"/><circle cx="12" cy="10.2" r="2.6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8s-4.5.2-4.5-2.4C7.5 3.4 12 3.8 12 8Zm0 0s4.5.2 4.5-2.4C16.5 3.4 12 3.8 12 8Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.6v1.2M12 17.2h.01" stroke-width="2.2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m4 7.5 8 6 8-6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14.5" rx="2.2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.8-4.8 3.2 3.2 2.8-2.8 3.2 3.4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3 2"/></symbol>
+</defs></svg>
+
 <div class="phone">
 
 <div id="cover"><div class="inner">
-  <div class="logo">💬</div>
+  <div class="logo"><svg class="ic"><use href="#i-chat"/></svg></div>
   <h1>Selamat datang di undangan</h1>
   <div class="names">Arka &amp; Nadia</div>
   <div class="date">Minggu, 20 Juni 2027 · Bandung</div>
@@ -140,10 +215,10 @@ body.dark nav button.on{color:#25d366}
 
 <header>
   <div class="ava">A&amp;N</div>
-  <div class="who"><b>Arka &amp; Nadia 💍</b><span id="presence">online</span></div>
-  <button class="hbtn" id="themeBtn" title="Mode gelap/terang" aria-label="Mode gelap atau terang">🌙</button>
-  <button class="hbtn" id="musicBtn" title="Musik" aria-label="Putar atau jeda musik">🎵</button>
-  <button class="hbtn" id="shareBtn" title="Bagikan" aria-label="Bagikan undangan">↗️</button>
+  <div class="who"><b>Arka &amp; Nadia</b><span id="presence">online</span></div>
+  <button class="hbtn" id="themeBtn" title="Mode gelap/terang" aria-label="Mode gelap atau terang"><svg class="ic"><use href="#i-moon"/></svg></button>
+  <button class="hbtn" id="musicBtn" title="Musik" aria-label="Putar atau jeda musik"><svg class="ic"><use href="#i-music"/></svg></button>
+  <button class="hbtn" id="shareBtn" title="Bagikan" aria-label="Bagikan undangan"><svg class="ic"><use href="#i-share"/></svg></button>
 </header>
 
 <main>
@@ -151,133 +226,139 @@ body.dark nav button.on{color:#25d366}
 <section class="page on" id="page-chat">
   <span class="day">HARI INI</span>
   <div id="chatFlow">
-    <div class="bub">Assalamu'alaikum warahmatullahi wabarakatuh 🙏<span class="t">09.00</span></div>
+    <div class="bub">Assalamu'alaikum warahmatullahi wabarakatuh<span class="t">09.00</span></div>
     <div class="bub"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Arka dan Nadia">
       <h3>Arka &amp; Nadia</h3>
       Dengan memohon rahmat Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
       <br><br><b>Arka Pradana, S.T.</b><br><span style="color:var(--sub)">Putra Bapak H. Bambang Pradana &amp; Ibu Hj. Sari Wulandari</span>
       <br><br><b>Nadia Safira, S.Pd.</b><br><span style="color:var(--sub)">Putri Bapak H. Yusuf Hamdani &amp; Ibu Hj. Ratna Dewi</span>
       <span class="t">09.01</span></div>
-    <div class="bub">📅 <b>Minggu, 20 Juni 2027</b><br>Akad 08.00 WIB · Resepsi 11.00–14.00 WIB<br>📍 Gedung Serbaguna Melati, Bandung
+    <div class="bub">
+      <div class="meta"><svg class="ic sm"><use href="#i-cal"/></svg><span><b>Minggu, 20 Juni 2027</b><br>Akad 08.00 WIB · Resepsi 11.00–14.00 WIB</span></div>
+      <div class="meta"><svg class="ic sm"><use href="#i-pin"/></svg><span>Gedung Serbaguna Melati, Bandung</span></div>
       <div class="count" id="countdown">
         <div><b id="cdD">–</b><span>Hari</span></div><div><b id="cdH">–</b><span>Jam</span></div>
         <div><b id="cdM">–</b><span>Menit</span></div><div><b id="cdS">–</b><span>Detik</span></div>
       </div><span class="t">09.01</span></div>
-    <div class="bub">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. 🤲<span class="t">09.02</span></div>
+    <div class="bub">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.<span class="t">09.02</span></div>
     <div class="bub typing" id="typing"><i></i><i></i><i></i></div>
   </div>
   <div class="chips">
-    <button class="chip" data-act="rsvp">✅ Konfirmasi Kehadiran</button>
-    <button class="chip" data-act="wish">💌 Kirim Ucapan</button>
-    <button class="chip" data-act="loc">📍 Lihat Lokasi</button>
-    <button class="chip" data-act="gift">🎁 Amplop Digital</button>
-    <button class="chip" data-act="story">💞 Kisah Kami</button>
+    <button class="chip" data-act="rsvp"><svg class="ic"><use href="#i-check"/></svg>Konfirmasi Kehadiran</button>
+    <button class="chip" data-act="wish"><svg class="ic"><use href="#i-mail"/></svg>Kirim Ucapan</button>
+    <button class="chip" data-act="loc"><svg class="ic"><use href="#i-pin"/></svg>Lihat Lokasi</button>
+    <button class="chip" data-act="gift"><svg class="ic"><use href="#i-gift"/></svg>Amplop Digital</button>
+    <button class="chip" data-act="story"><svg class="ic"><use href="#i-heart"/></svg>Kisah Kami</button>
   </div>
 </section>
 
-<!-- MOMEN -->
+<!-- PEMBARUAN / MOMEN -->
 <section class="page" id="page-momen">
-  <span class="day">KISAH KAMI</span>
+  <span class="day">PEMBARUAN</span>
+  <div class="statusrow" id="statusRow"></div>
   <div class="tl" id="timeline"></div>
 </section>
 
-<!-- GALERI -->
+<!-- KOMUNITAS / GALERI + UCAPAN -->
 <section class="page" id="page-galeri">
   <span class="day">GALERI FOTO</span>
   <div class="grid" id="gallery"></div>
   <p style="text-align:center;color:var(--sub);font-size:13px;margin-top:12px">Ketuk foto untuk memperbesar</p>
 </section>
 
-<!-- INFO -->
+<!-- PANGGILAN / INFO -->
 <section class="page" id="page-info">
   <span class="day">INFO ACARA</span>
   <div class="card" id="cardAkad">
-    <h2>Akad Nikah<span class="tag">08.00 WIB</span></h2>
+    <h2><span class="hic"><svg class="ic"><use href="#i-heart"/></svg></span>Akad Nikah<span class="tag">08.00 WIB</span></h2>
     <p><b>Minggu, 20 Juni 2027</b></p>
     <p class="muted">Masjid Agung Al-Ukhuwah<br>Jl. Wastukencana No. 27, Bandung</p>
     <div class="btnrow">
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Masjid+Agung+Al-Ukhuwah+Bandung">🗺️ Buka Maps Akad</a>
-      <button class="btn alt" id="copyAkad">📋 Salin Alamat Akad</button>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Masjid+Agung+Al-Ukhuwah+Bandung"><svg class="ic"><use href="#i-pin"/></svg>Buka Maps Akad</a>
+      <button class="btn alt" id="copyAkad"><svg class="ic"><use href="#i-copy"/></svg>Salin Alamat Akad</button>
     </div>
-    <div class="btnrow"><button class="btn alt" id="calAkad">🗓️ Tambah Kalender Akad</button></div>
+    <div class="btnrow"><button class="btn alt" id="calAkad"><svg class="ic"><use href="#i-cal"/></svg>Tambah Kalender Akad</button></div>
   </div>
   <div class="card" id="cardResepsi">
-    <h2>Resepsi<span class="tag">11.00–14.00 WIB</span></h2>
+    <h2><span class="hic"><svg class="ic"><use href="#i-community"/></svg></span>Resepsi<span class="tag">11.00–14.00 WIB</span></h2>
     <p><b>Minggu, 20 Juni 2027</b></p>
     <p class="muted">Gedung Serbaguna Melati<br>Jl. Asia Afrika No. 65, Bandung</p>
     <div class="btnrow">
-      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jalan+Asia+Afrika+65+Bandung">🗺️ Buka Maps Resepsi</a>
-      <button class="btn alt" id="copyResepsi">📋 Salin Alamat Resepsi</button>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jalan+Asia+Afrika+65+Bandung"><svg class="ic"><use href="#i-pin"/></svg>Buka Maps Resepsi</a>
+      <button class="btn alt" id="copyResepsi"><svg class="ic"><use href="#i-copy"/></svg>Salin Alamat Resepsi</button>
     </div>
-    <div class="btnrow"><button class="btn alt" id="calResepsi">🗓️ Tambah Kalender Resepsi</button></div>
+    <div class="btnrow"><button class="btn alt" id="calResepsi"><svg class="ic"><use href="#i-cal"/></svg>Tambah Kalender Resepsi</button></div>
   </div>
 
   <div class="card" id="cardRsvp">
-    <h2>Konfirmasi Kehadiran</h2>
+    <h2><span class="hic"><svg class="ic"><use href="#i-check"/></svg></span>Konfirmasi Kehadiran</h2>
     <p class="muted">Bantu kami menyiapkan tempat dan hidangan terbaik.</p>
     <div class="rsvp">
-      <button data-rsvp="Hadir">✅ Hadir</button>
-      <button data-rsvp="Ragu-ragu">🤔 Ragu-ragu</button>
-      <button data-rsvp="Tidak Hadir">🙏 Tidak Hadir</button>
+      <button data-rsvp="Hadir"><svg class="ic"><use href="#i-check"/></svg>Hadir</button>
+      <button data-rsvp="Ragu-ragu"><svg class="ic"><use href="#i-help"/></svg>Ragu-ragu</button>
+      <button data-rsvp="Tidak Hadir"><svg class="ic"><use href="#i-x"/></svg>Tidak Hadir</button>
     </div>
     <p class="muted" id="rsvpStatus" style="margin-top:10px"></p>
   </div>
 
   <div class="card" id="cardWish">
-    <h2>Kirim Ucapan Selamat</h2>
+    <h2><span class="hic"><svg class="ic"><use href="#i-mail"/></svg></span>Kirim Ucapan Selamat</h2>
     <label for="wishName">Nama kamu</label>
     <input type="text" id="wishName" placeholder="Tulis namamu">
     <label for="wishText">Ucapan &amp; doa</label>
     <textarea id="wishText" rows="3" placeholder="Barakallahu lakuma..."></textarea>
-    <div class="btnrow"><button class="btn" id="wishSend">💌 Kirim Ucapan</button></div>
+    <div class="btnrow"><button class="btn" id="wishSend"><svg class="ic"><use href="#i-send"/></svg>Kirim Ucapan</button></div>
     <div id="wishList" style="margin-top:8px"></div>
   </div>
 
   <div class="card">
-    <h2>Amplop Digital</h2>
+    <h2><span class="hic"><svg class="ic"><use href="#i-gift"/></svg></span>Amplop Digital</h2>
     <p class="muted">Doa restu adalah hadiah terindah. Bila berkenan memberi tanda kasih, silakan melalui amplop digital berikut.</p>
-    <div class="btnrow"><button class="btn" id="giftOpen">🎁 Buka Amplop Digital</button></div>
+    <div class="btnrow"><button class="btn" id="giftOpen"><svg class="ic"><use href="#i-gift"/></svg>Buka Amplop Digital</button></div>
   </div>
 
   <div class="card" id="faqCard">
-    <h2>Tanya Jawab</h2>
-    <div class="faq"><button>Apakah boleh membawa pendamping?<span>▾</span></button><div class="ans">Boleh, undangan ini berlaku untuk 2 orang. Mohon konfirmasi kehadiran agar kami siapkan tempatnya.</div></div>
-    <div class="faq"><button>Bagaimana dress code-nya?<span>▾</span></button><div class="ans">Batik atau busana muslim yang sopan dan rapi. Hindari warna putih agar tidak menyerupai pengantin.</div></div>
-    <div class="faq"><button>Apakah tersedia area parkir?<span>▾</span></button><div class="ans">Tersedia parkir luas di area gedung dan masjid, gratis untuk tamu undangan.</div></div>
-    <div class="faq"><button>Bolehkah mengambil foto selama acara?<span>▾</span></button><div class="ans">Boleh, silakan abadikan momennya. Jangan lupa tagar #ArkaNadiaMenikah ya.</div></div>
+    <h2><span class="hic"><svg class="ic"><use href="#i-help"/></svg></span>Tanya Jawab</h2>
+    <div class="faq"><button>Apakah boleh membawa pendamping?<svg class="ic"><use href="#i-chev"/></svg></button><div class="ans">Boleh, undangan ini berlaku untuk 2 orang. Mohon konfirmasi kehadiran agar kami siapkan tempatnya.</div></div>
+    <div class="faq"><button>Bagaimana dress code-nya?<svg class="ic"><use href="#i-chev"/></svg></button><div class="ans">Batik atau busana muslim yang sopan dan rapi. Hindari warna putih agar tidak menyerupai pengantin.</div></div>
+    <div class="faq"><button>Apakah tersedia area parkir?<svg class="ic"><use href="#i-chev"/></svg></button><div class="ans">Tersedia parkir luas di area gedung dan masjid, gratis untuk tamu undangan.</div></div>
+    <div class="faq"><button>Bolehkah mengambil foto selama acara?<svg class="ic"><use href="#i-chev"/></svg></button><div class="ans">Boleh, silakan abadikan momennya. Jangan lupa tagar #ArkaNadiaMenikah ya.</div></div>
   </div>
-  <p style="text-align:center;color:var(--sub);font-size:13px;line-height:1.7">Wassalamu'alaikum warahmatullahi wabarakatuh<br><b style="color:var(--dark)">Arka &amp; Nadia</b> beserta keluarga</p>
+  <p style="text-align:center;color:var(--sub);font-size:13px;line-height:1.7">Wassalamu'alaikum warahmatullahi wabarakatuh<br><b style="color:var(--ink)">Arka &amp; Nadia</b> beserta keluarga</p>
 </section>
 </main>
 
 <div id="inputbar">
   <div class="box">
-    <button class="ibtn" id="emojiBtn" aria-label="Sisipkan emoji">😊</button>
+    <button class="ibtn" id="emojiBtn" aria-label="Kirim stiker hati"><svg class="ic"><use href="#i-emoji"/></svg></button>
     <input id="msg" type="text" placeholder="Ketik pesan untuk mempelai" autocomplete="off">
-    <button class="ibtn" id="attachBtn" aria-label="Lampirkan foto">📎</button>
+    <button class="ibtn" id="attachBtn" aria-label="Lampirkan foto"><svg class="ic"><use href="#i-attach"/></svg></button>
+    <button class="ibtn" id="cameraBtn" aria-label="Ambil foto"><svg class="ic"><use href="#i-camera"/></svg></button>
     <input type="file" id="filePick" accept="image/*" hidden>
+    <input type="file" id="camPick" accept="image/*" capture="environment" hidden>
   </div>
-  <button id="sendBtn" aria-label="Kirim pesan">➤</button>
+  <button id="sendBtn" aria-label="Kirim pesan"><svg class="ic"><use href="#i-send"/></svg></button>
 </div>
 
 <nav>
-  <button data-page="chat" class="on"><span class="ic">💬</span>Chat</button>
-  <button data-page="momen"><span class="ic">💞</span>Momen</button>
-  <button data-page="galeri"><span class="ic">🖼️</span>Galeri</button>
-  <button data-page="info"><span class="ic">📍</span>Info</button>
+  <button data-page="chat" class="on"><span class="nic"><svg class="ic"><use href="#i-chat"/></svg></span>Chat</button>
+  <button data-page="momen"><span class="nic"><svg class="ic"><use href="#i-updates"/></svg></span>Pembaruan</button>
+  <button data-page="galeri"><span class="nic"><svg class="ic"><use href="#i-community"/></svg></span>Komunitas</button>
+  <button data-page="info"><span class="nic"><svg class="ic"><use href="#i-call"/></svg></span>Panggilan</button>
 </nav>
 
-<button id="topBtn" aria-label="Kembali ke atas">↑</button>
+<button id="topBtn" aria-label="Kembali ke atas"><svg class="ic"><use href="#i-up"/></svg></button>
 
 <div class="modal" id="giftModal"><div class="sheet">
-  <h2>🎁 Amplop Digital</h2>
+  <div class="grab"></div>
+  <h2><svg class="ic"><use href="#i-gift"/></svg>Amplop Digital</h2>
   <p>Bank Contoh (dummy)<br>a.n. Arka Pradana</p>
   <div class="num">1234 5678 90</div>
   <canvas id="qr" width="170" height="170"></canvas>
   <p>Pindai QR contoh di atas, atau salin nomor rekeningnya.</p>
   <div class="btnrow">
-    <button class="btn" id="copyRek">📋 Salin Nomor Rekening</button>
-    <button class="btn alt" id="giftDone">✅ Sudah Transfer</button>
+    <button class="btn" id="copyRek"><svg class="ic"><use href="#i-copy"/></svg>Salin Nomor Rekening</button>
+    <button class="btn alt" id="giftDone"><svg class="ic"><use href="#i-check"/></svg>Sudah Transfer</button>
   </div>
   <div class="btnrow"><button class="btn alt" id="giftClose">Tutup</button></div>
 </div></div>
@@ -285,10 +366,10 @@ body.dark nav button.on{color:#25d366}
 <div id="lightbox">
   <img id="lbImg" alt="Foto galeri">
   <div class="row">
-    <button id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+    <button id="lbPrev" aria-label="Foto sebelumnya"><svg class="ic"><use href="#i-left"/></svg></button>
     <span id="lbCount"></span>
-    <button id="lbNext" aria-label="Foto berikutnya">›</button>
-    <button id="lbClose" aria-label="Tutup galeri">✕</button>
+    <button id="lbNext" aria-label="Foto berikutnya"><svg class="ic"><use href="#i-right"/></svg></button>
+    <button id="lbClose" aria-label="Tutup galeri"><svg class="ic"><use href="#i-x"/></svg></button>
   </div>
 </div>
 
@@ -301,22 +382,23 @@ const guest=new URLSearchParams(location.search).get('to');
 if(guest){$('#guestName').textContent=guest;$('#wishName').value=guest;}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
 function now(){return new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');}
-function bubble(html,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=html+'<span class="t">'+now()+(me?' <span class="tick">✓✓</span>':'')+'</span>';$('#chatFlow').insertBefore(d,$('#typing'));d.scrollIntoView({behavior:'smooth',block:'end'});return d;}
+const tick='<span class="tick"><svg class="ic"><use href="#i-tick"/></svg></span>';
+function bubble(html,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=html+'<span class="t">'+now()+(me?tick:'')+'</span>';$('#chatFlow').insertBefore(d,$('#typing'));d.scrollIntoView({behavior:'smooth',block:'end'});return d;}
 function reply(text){const tp=$('#typing');tp.classList.add('on');tp.scrollIntoView({behavior:'smooth',block:'end'});setTimeout(()=>{tp.classList.remove('on');bubble(text);},1100);}
 
 /* Musik: nada lembut via WebAudio */
 let audioCtx,musicTimer,musicOn=false,noteI=0;
 const notes=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440];
 function playNote(){if(!musicOn)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[noteI++%notes.length];g.gain.setValueAtTime(.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.4);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.5);}
-function startMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicOn=true;$('#musicBtn').textContent='🔊';playNote();musicTimer=setInterval(playNote,1500);}
-function stopMusic(){musicOn=false;clearInterval(musicTimer);$('#musicBtn').textContent='🎵';}
+function startMusic(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,1500);}
+function stopMusic(){musicOn=false;clearInterval(musicTimer);}
 $('#musicBtn').onclick=()=>{musicOn?stopMusic():startMusic();toast(musicOn?'Musik diputar':'Musik dijeda');};
 
-$('#openBtn').onclick=()=>{$('#cover').style.display='none';startMusic();setTimeout(()=>reply('Halo'+(guest?' <b>'+guest+'</b>':'')+' 👋 Terima kasih sudah membuka undangan kami. Silakan pilih menu di bawah, atau ketik pesan langsung di sini.'),600);};
-$('#themeBtn').onclick=e=>{document.body.classList.toggle('dark');e.currentTarget.textContent=document.body.classList.contains('dark')?'☀️':'🌙';toast(document.body.classList.contains('dark')?'Mode gelap aktif':'Mode terang aktif');};
+$('#openBtn').onclick=()=>{$('#cover').style.display='none';startMusic();setTimeout(()=>reply('Halo'+(guest?' <b>'+guest.replace(/</g,'&lt;')+'</b>':'')+', terima kasih sudah membuka undangan kami. Silakan pilih menu di bawah, atau ketik pesan langsung di sini.'),600);};
+$('#themeBtn').onclick=e=>{const dark=document.body.classList.toggle('dark');e.currentTarget.innerHTML='<svg class="ic"><use href="#i-'+(dark?'sun':'moon')+'"/></svg>';toast(dark?'Mode gelap aktif':'Mode terang aktif');};
 $('#shareBtn').onclick=async()=>{const data={title:'Undangan Arka & Nadia',text:'Undangan pernikahan Arka & Nadia, Minggu 20 Juni 2027',url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{await navigator.clipboard.writeText(location.href);toast('Link undangan tersalin, siap dibagikan');}};
 
-/* Navigasi tab */
+/* Navigasi tab WA baru */
 function goPage(name){$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+name));$('#inputbar').classList.toggle('on',name==='chat');window.scrollTo({top:0,behavior:'smooth'});}
 $$('nav button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 $('#inputbar').classList.add('on');
@@ -332,30 +414,35 @@ $$('.chip').forEach(c=>c.onclick=()=>{
 });
 
 /* Kirim pesan chat */
-function sendMsg(){const v=$('#msg').value.trim();if(!v)return;$('#msg').value='';bubble(v.replace(/</g,'&lt;'),true);reply('Terima kasih pesannya 🙏 Doa dan perhatianmu sangat berarti bagi kami. Sampai jumpa di hari bahagia kami ya!');}
+function sendMsg(){const v=$('#msg').value.trim();if(!v)return;$('#msg').value='';bubble(v.replace(/</g,'&lt;'),true);reply('Terima kasih pesannya. Doa dan perhatianmu sangat berarti bagi kami. Sampai jumpa di hari bahagia kami ya.');}
 $('#sendBtn').onclick=sendMsg;
 $('#msg').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
-const emojis=['😊','❤️','🎉','🙏','💍','🌸'];let emI=0;
-$('#emojiBtn').onclick=()=>{$('#msg').value+=emojis[emI++%emojis.length];$('#msg').focus();};
+$('#emojiBtn').onclick=()=>{bubble('<span class="sticker"><svg class="ic fill"><use href="#i-heart"/></svg>Untuk Arka &amp; Nadia</span>',true);reply('Terima kasih kiriman hatinya. Semoga kebahagiaan yang sama kembali kepadamu.');};
+function pickPhoto(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bubble('<img src="'+r.result+'" alt="Foto kiriman tamu">Foto kenangan dari tamu',true);reply('Wah, terima kasih fotonya. Nanti kami pajang di album kenangan.');};r.readAsDataURL(f);input.value='';}
 $('#attachBtn').onclick=()=>$('#filePick').click();
-$('#filePick').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bubble('<img src="'+r.result+'" alt="Foto kiriman tamu">Foto kenangan dari tamu 📸',true);reply('Wah, terima kasih fotonya! 📸 Nanti kami pajang di album kenangan.');};r.readAsDataURL(f);};
+$('#cameraBtn').onclick=()=>$('#camPick').click();
+$('#filePick').onchange=e=>pickPhoto(e.target);
+$('#camPick').onchange=e=>pickPhoto(e.target);
 
 /* Hitung mundur */
 const target=new Date('2027-06-20T08:00:00+07:00');
-function tick(){let d=target-Date.now();if(d<0)d=0;const s=Math.floor(d/1000);
+function tickCd(){let d=target-Date.now();if(d<0)d=0;const s=Math.floor(d/1000);
 $('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=Math.floor(s%86400/3600);
 $('#cdM').textContent=Math.floor(s%3600/60);$('#cdS').textContent=s%60;}
-tick();setInterval(tick,1000);
+tickCd();setInterval(tickCd,1000);
 
-/* Timeline momen */
+/* Momen: cincin status + timeline */
 const moments=[
 ['2021','Awal Bertemu','Dipertemukan di sebuah acara kampus di Bandung. Obrolan singkat soal buku berubah jadi pertemanan yang hangat.'],
 ['2022','Mulai Dekat','Sering bertukar cerita dan saling menyemangati. Dari teman diskusi, tumbuh rasa yang tak lagi bisa disembunyikan.'],
 ['2024','Lamaran','Di hadapan kedua keluarga, Arka menyampaikan niat baiknya dan Nadia menerimanya dengan air mata bahagia.'],
 ['2026','Persiapan Pernikahan','Setahun menyiapkan hari istimewa: memilih gedung, menyusun daftar tamu, dan berdoa agar semua dilancarkan.'],
 ['2027','Menuju Halal','20 Juni 2027, insya Allah kami mengikat janji suci. Mohon doa restu dari keluarga dan sahabat semua.']];
-$('#timeline').innerHTML=moments.map(m=>'<div class="ev"><button><span class="yr">'+m[0]+'</span><b>'+m[1]+'</b><span class="detail">'+m[2]+'</span><span class="more">Ketuk untuk cerita lengkap</span></button></div>').join('');
-$$('#timeline .ev button').forEach(b=>b.onclick=()=>{const ev=b.parentElement,open=ev.classList.contains('open');$$('#timeline .ev').forEach(e=>{e.classList.remove('open');e.querySelector('.more').textContent='Ketuk untuk cerita lengkap';});if(!open){ev.classList.add('open');b.querySelector('.more').textContent='Ketuk untuk menutup';}});
+$('#statusRow').innerHTML=moments.map((m,i)=>'<button data-i="'+i+'"><span class="ring"><span>'+m[0].slice(2)+'</span></span>'+m[0]+'</button>').join('');
+$('#timeline').innerHTML=moments.map(m=>'<div class="ev"><button><span class="yr">'+m[0]+'</span><b>'+m[1]+'</b><span class="detail">'+m[2]+'</span><span class="more">Cerita lengkap<svg class="ic"><use href="#i-chev"/></svg></span></button></div>').join('');
+function openMoment(i){$$('#timeline .ev').forEach((e,j)=>e.classList.toggle('open',j===i&&!e.classList.contains('open')));}
+$$('#timeline .ev button').forEach((b,i)=>b.onclick=()=>openMoment(i));
+$$('#statusRow button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#timeline .ev').forEach((e,j)=>e.classList.toggle('open',j===i));$$('#timeline .ev')[i].scrollIntoView({behavior:'smooth',block:'center'});});
 
 /* Galeri + lightbox */
 const photos=['photo-1519741497674-611481863552','photo-1511285560929-80b456fea0bc','photo-1465495976277-4387d4b0b4c6','photo-1522673607200-164d1b6ce486','photo-1583939003579-730e3918a45a','photo-1529634806980-85c3dd6d34ac'];
@@ -379,33 +466,33 @@ $('#calResepsi').onclick=()=>ics('Resepsi Arka & Nadia','Gedung Serbaguna Melati
 
 /* RSVP */
 const savedRsvp=localStorage.getItem('rsvp-arka-nadia');
-function markRsvp(v){$$('.rsvp button').forEach(b=>b.classList.toggle('sel',b.dataset.rsvp===v));$('#rsvpStatus').textContent=v?('Konfirmasi tersimpan: '+v+'. Terima kasih!'):'';}
+function markRsvp(v){$$('.rsvp button').forEach(b=>b.classList.toggle('sel',b.dataset.rsvp===v));$('#rsvpStatus').textContent=v?('Konfirmasi tersimpan: '+v+'. Terima kasih.'):'';}
 markRsvp(savedRsvp);
 $$('.rsvp button').forEach(b=>b.onclick=()=>{localStorage.setItem('rsvp-arka-nadia',b.dataset.rsvp);markRsvp(b.dataset.rsvp);toast('RSVP tersimpan: '+b.dataset.rsvp);});
 
 /* Ucapan */
-let wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[{"n":"Rani & Dimas","t":"Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fii khair. Lancar sampai hari H ya!"}]');
-function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><b>'+w.n.replace(/</g,'&lt;')+'</b><p>'+w.t.replace(/</g,'&lt;')+'</p></div>').join('');}
+let wishes=JSON.parse(localStorage.getItem('wishes-arka-nadia')||'[{"n":"Rani & Dimas","t":"Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fii khair. Lancar sampai hari H ya."}]');
+function renderWishes(){$('#wishList').innerHTML=wishes.map(w=>'<div class="wish"><span class="wava">'+w.n.trim().charAt(0).toUpperCase().replace(/</g,'')+'</span><span><b>'+w.n.replace(/</g,'&lt;')+'</b><p>'+w.t.replace(/</g,'&lt;')+'</p></span></div>').join('');}
 renderWishes();
 $('#wishSend').onclick=()=>{const n=$('#wishName').value.trim()||'Tamu Undangan',t=$('#wishText').value.trim();if(!t){toast('Tulis ucapannya dulu ya');return;}
-wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';toast('Ucapan terkirim, terima kasih!');};
+wishes.unshift({n,t});localStorage.setItem('wishes-arka-nadia',JSON.stringify(wishes));renderWishes();$('#wishText').value='';toast('Ucapan terkirim, terima kasih.');};
 
 /* Amplop digital */
-function drawQr(){const c=$('#qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,170,170);c.fillStyle='#111b21';let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+function drawQr(){const c=$('#qr').getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,170,170);c.fillStyle='#1f2c34';let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
 for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(rnd()>.52)c.fillRect(x*8+1,y*8+1,7,7);
-[[0,0],[14,0],[0,14]].forEach(p=>{c.fillStyle='#111b21';c.fillRect(p[0]*8,p[1]*8,56,56);c.fillStyle='#fff';c.fillRect(p[0]*8+8,p[1]*8+8,40,40);c.fillStyle='#111b21';c.fillRect(p[0]*8+16,p[1]*8+16,24,24);});}
+[[0,0],[14,0],[0,14]].forEach(p=>{c.fillStyle='#1f2c34';c.fillRect(p[0]*8,p[1]*8,56,56);c.fillStyle='#fff';c.fillRect(p[0]*8+8,p[1]*8+8,40,40);c.fillStyle='#1f2c34';c.fillRect(p[0]*8+16,p[1]*8+16,24,24);});}
 function openGift(){drawQr();$('#giftModal').classList.add('on');}
 $('#giftOpen').onclick=openGift;
 $('#giftClose').onclick=()=>$('#giftModal').classList.remove('on');
 $('#giftModal').addEventListener('click',e=>{if(e.target.id==='giftModal')e.currentTarget.classList.remove('on');});
 $('#copyRek').onclick=()=>copyText('1234567890','Nomor rekening tersalin');
-$('#giftDone').onclick=()=>{$('#giftModal').classList.remove('on');goPage('chat');bubble('Saya sudah mengirim amplop digital 🎁',true);reply('Jazakumullah khairan katsiran 🙏 Semoga Allah membalas kebaikanmu berlipat ganda.');};
+$('#giftDone').onclick=()=>{$('#giftModal').classList.remove('on');goPage('chat');bubble('Saya sudah mengirim amplop digital',true);reply('Jazakumullah khairan katsiran. Semoga Allah membalas kebaikanmu berlipat ganda.');};
 
 /* FAQ accordion */
 $$('.faq>button').forEach(b=>b.onclick=()=>{const f=b.parentElement,open=f.classList.contains('open');$$('.faq').forEach(x=>x.classList.remove('open'));if(!open)f.classList.add('open');});
 
 /* Ke atas + presence */
-addEventListener('scroll',()=>{$('#topBtn').style.display=scrollY>500?'block':'none';});
+addEventListener('scroll',()=>{$('#topBtn').style.display=scrollY>500?'grid':'none';});
 $('#topBtn').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 setInterval(()=>{$('#presence').textContent=Math.random()>.5?'online':'terakhir dilihat baru saja';},20000);
 </script></body></html>
