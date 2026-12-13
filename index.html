@@ -86,9 +86,33 @@ body.dark .btn.alt{color:#7fd8bd}
 .statusrow{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
 .statusrow::-webkit-scrollbar{display:none}
 .statusrow button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--sub);flex:0 0 auto}
-.statusrow .ring{width:62px;height:62px;border-radius:50%;padding:3px;border:2.5px solid var(--wa);display:grid;place-items:center}
-.statusrow .ring span{width:100%;height:100%;border-radius:50%;background:var(--wa-soft);color:var(--wa-deep);display:grid;place-items:center;font-weight:700;font-size:15px}
-body.dark .statusrow .ring span{color:#7fd8bd}
+.statusrow .ring{width:66px;height:66px;border-radius:50%;padding:3px;border:2.5px solid var(--wa);display:block;overflow:hidden;background:var(--card)}
+.statusrow .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.statusrow button.seen .ring{border-color:#c4c9c6}
+body.dark .statusrow button.seen .ring{border-color:#3a4a45}
+.statusrow button.seen{color:#a8b0ac}
+/* VIEWER STATUS full-screen ala WA */
+#statusViewer{position:fixed;inset:0;z-index:75;background:#101614;display:none;justify-content:center}
+#statusViewer.on{display:flex}
+#statusViewer .sv{position:relative;width:100%;max-width:480px;height:100dvh;overflow:hidden;background:#1c2b27}
+#statusViewer .sv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#statusViewer .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,22,20,.55),transparent 22%,transparent 62%,rgba(16,22,20,.68));pointer-events:none}
+.sv-segs{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:5px;z-index:3}
+.sv-segs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.38);overflow:hidden}
+.sv-segs i b{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.sv-head{position:absolute;top:calc(24px + env(safe-area-inset-top));left:14px;right:10px;display:flex;align-items:center;gap:11px;color:#fff;z-index:3}
+.sv-head .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--wa));display:grid;place-items:center;font-weight:600;font-size:14px;flex:0 0 auto;border:2px solid rgba(255,255,255,.65)}
+.sv-head .who{flex:1;min-width:0;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.sv-head .who b{display:block;font-size:16px;font-weight:600}
+.sv-head .who span{font-size:12.5px;opacity:.92}
+.sv-close{width:42px;height:42px;border-radius:50%;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.sv-close:active{background:rgba(255,255,255,.18)}
+.sv-cap{position:absolute;left:18px;right:18px;bottom:calc(30px + env(safe-area-inset-bottom));color:#fff;text-align:center;z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.55);pointer-events:none}
+.sv-cap .yr{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:1.2px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:12px;margin-bottom:9px}
+.sv-cap h3{font-family:Georgia,serif;font-size:25px;font-weight:600;margin-bottom:6px}
+.sv-cap p{font-size:14.5px;line-height:1.6;max-width:380px;margin:0 auto}
+.sv-tap{position:absolute;top:0;bottom:0;width:38%;z-index:2}
+.sv-tap.l{left:0}.sv-tap.r{right:0;width:62%}
 .tl{position:relative;margin-left:9px;padding-left:25px;border-left:2px solid var(--line)}
 .tl .ev{position:relative;margin-bottom:13px}
 .tl .ev::before{content:"";position:absolute;left:-34px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--wa);border:3px solid var(--bg)}
@@ -373,6 +397,20 @@ body.dark nav button.on .nic{color:#7fd8bd}
   </div>
 </div>
 
+<div id="statusViewer" role="dialog" aria-label="Momen foto"><div class="sv">
+  <img id="svImg" alt="Foto momen">
+  <div class="shade"></div>
+  <div class="sv-segs" id="svSegs"></div>
+  <div class="sv-head">
+    <span class="ava">A&amp;N</span>
+    <span class="who"><b>Arka &amp; Nadia</b><span id="svWhen"></span></span>
+    <button class="sv-close" id="svClose" aria-label="Tutup momen"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sv-tap l" id="svTapL"></div>
+  <div class="sv-tap r" id="svTapR"></div>
+  <div class="sv-cap"><span class="yr" id="svYear"></span><h3 id="svTitle"></h3><p id="svText"></p></div>
+</div></div>
+
 <div id="toast"></div>
 </div>
 
@@ -431,18 +469,71 @@ $('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=Math.floor(s%864
 $('#cdM').textContent=Math.floor(s%3600/60);$('#cdS').textContent=s%60;}
 tickCd();setInterval(tickCd,1000);
 
-/* Momen: cincin status + timeline */
+/* Momen: photo moment ala status WA + timeline */
+const momentPhotos=['photo-1519741497674-611481863552','photo-1522673607200-164d1b6ce486','photo-1465495976277-4387d4b0b4c6','photo-1511285560929-80b456fea0bc','photo-1583939003579-730e3918a45a'];
 const moments=[
 ['2021','Awal Bertemu','Dipertemukan di sebuah acara kampus di Bandung. Obrolan singkat soal buku berubah jadi pertemanan yang hangat.'],
 ['2022','Mulai Dekat','Sering bertukar cerita dan saling menyemangati. Dari teman diskusi, tumbuh rasa yang tak lagi bisa disembunyikan.'],
 ['2024','Lamaran','Di hadapan kedua keluarga, Arka menyampaikan niat baiknya dan Nadia menerimanya dengan air mata bahagia.'],
 ['2026','Persiapan Pernikahan','Setahun menyiapkan hari istimewa: memilih gedung, menyusun daftar tamu, dan berdoa agar semua dilancarkan.'],
 ['2027','Menuju Halal','20 Juni 2027, insya Allah kami mengikat janji suci. Mohon doa restu dari keluarga dan sahabat semua.']];
-$('#statusRow').innerHTML=moments.map((m,i)=>'<button data-i="'+i+'"><span class="ring"><span>'+m[0].slice(2)+'</span></span>'+m[0]+'</button>').join('');
+const seenMoments=new Set(JSON.parse(localStorage.getItem('seen-moments-arka-nadia')||'[]'));
+function renderStatusRow(){
+  $('#statusRow').innerHTML=moments.map((m,i)=>'<button data-i="'+i+'" class="'+(seenMoments.has(i)?'seen':'')+'" aria-label="Lihat momen '+m[0]+' '+m[1]+'"><span class="ring"><img loading="lazy" src="https://images.unsplash.com/'+momentPhotos[i]+'?w=300&q=80" alt="Momen '+m[0]+'"></span>'+m[0]+'</button>').join('');
+  $$('#statusRow button').forEach(b=>b.onclick=()=>openStatus(+b.dataset.i));
+}
+renderStatusRow();
 $('#timeline').innerHTML=moments.map(m=>'<div class="ev"><button><span class="yr">'+m[0]+'</span><b>'+m[1]+'</b><span class="detail">'+m[2]+'</span><span class="more">Cerita lengkap<svg class="ic"><use href="#i-chev"/></svg></span></button></div>').join('');
 function openMoment(i){$$('#timeline .ev').forEach((e,j)=>e.classList.toggle('open',j===i&&!e.classList.contains('open')));}
 $$('#timeline .ev button').forEach((b,i)=>b.onclick=()=>openMoment(i));
-$$('#statusRow button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#timeline .ev').forEach((e,j)=>e.classList.toggle('open',j===i));$$('#timeline .ev')[i].scrollIntoView({behavior:'smooth',block:'center'});});
+
+/* Viewer status: progress segmen, ketuk kanan/kiri, tahan untuk pause */
+const SV_DUR=5000;
+let svI=0,svStart=0,svElapsed=0,svRaf=null,svPaused=false,svHoldAt=0;
+$('#svSegs').innerHTML=moments.map(()=>'<i><b></b></i>').join('');
+function svSegBars(){return $$('#svSegs i b');}
+function svPaint(p){svSegBars().forEach((b,j)=>{b.style.width=j<svI?'100%':j===svI?(p*100)+'%':'0';});}
+function svLoop(t){
+  if(svPaused)return;
+  if(!svStart)svStart=t;
+  const p=Math.min(1,(svElapsed+(t-svStart))/SV_DUR);
+  svPaint(p);
+  if(p>=1){svNext();return;}
+  svRaf=requestAnimationFrame(svLoop);
+}
+function svPlay(){cancelAnimationFrame(svRaf);svStart=0;svPaused=false;svRaf=requestAnimationFrame(svLoop);}
+function svPause(){if(svPaused)return;svPaused=true;if(svStart)svElapsed+=performance.now()-svStart;svStart=0;cancelAnimationFrame(svRaf);}
+function svShow(i){
+  svI=i;svElapsed=0;
+  const m=moments[i];
+  $('#svImg').src='https://images.unsplash.com/'+momentPhotos[i]+'?w=1000&q=85';
+  $('#svImg').alt='Momen '+m[0]+' — '+m[1];
+  $('#svWhen').textContent=m[0]+' · '+m[1];
+  $('#svYear').textContent=m[0];
+  $('#svTitle').textContent=m[1];
+  $('#svText').textContent=m[2];
+  svPaint(0);
+  if(!seenMoments.has(i)){seenMoments.add(i);localStorage.setItem('seen-moments-arka-nadia',JSON.stringify([...seenMoments]));renderStatusRow();}
+  svPlay();
+}
+function openStatus(i){$('#statusViewer').classList.add('on');document.body.style.overflow='hidden';svShow(i);}
+function closeStatus(){cancelAnimationFrame(svRaf);svPaused=false;$('#statusViewer').classList.remove('on');document.body.style.overflow='';}
+function svNext(){if(svI>=moments.length-1){closeStatus();return;}svShow(svI+1);}
+function svPrev(){svShow(Math.max(0,svI-1));}
+$('#svClose').onclick=closeStatus;
+[['#svTapL',svPrev],['#svTapR',svNext]].forEach(([sel,fn])=>{
+  const el=$(sel);
+  el.addEventListener('pointerdown',e=>{e.preventDefault();svHoldAt=Date.now();svPause();});
+  el.addEventListener('pointerup',e=>{e.preventDefault();const held=Date.now()-svHoldAt;if(held<260){fn();}else{svPlay();}});
+  el.addEventListener('pointerleave',()=>{if(svPaused&&$('#statusViewer').classList.contains('on'))svPlay();});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+});
+addEventListener('keydown',e=>{
+  if(!$('#statusViewer').classList.contains('on'))return;
+  if(e.key==='Escape')closeStatus();
+  if(e.key==='ArrowRight')svNext();
+  if(e.key==='ArrowLeft')svPrev();
+});
 
 /* Galeri + lightbox */
 const photos=['photo-1519741497674-611481863552','photo-1511285560929-80b456fea0bc','photo-1465495976277-4387d4b0b4c6','photo-1522673607200-164d1b6ce486','photo-1583939003579-730e3918a45a','photo-1529634806980-85c3dd6d34ac'];
